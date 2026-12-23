@@ -1,0 +1,243 @@
+{
+  "projects": [
+    {
+      "name": "SDN 25013",
+      "archived": false,
+      "teams": [
+        "Training"
+      ],
+      "weeklyMeeting": false,
+      "members": [
+        {
+          "name": "Larry Hammond",
+          "email": "larry.hammond@dhcs.ca.gov",
+          "groups": [
+            "DHCS"
+          ],
+          "includeInEmail": true
+        },
+        {
+          "name": "Kae Saecho",
+          "email": "kae.saechao@dhcs.ca.gov",
+          "groups": [
+            "DHCS"
+          ],
+          "includeInEmail": true
+        },
+        {
+          "name": "fsdf",
+          "email": "dsfsafs",
+          "groups": [
+            "K"
+          ],
+          "includeInEmail": true
+        },
+        {
+          "name": "fsfs",
+          "email": "fsdfsd",
+          "groups": [
+            "K"
+          ],
+          "includeInEmail": true
+        }
+      ],
+      "notes": "",
+      "skippedAllTasks": true,
+      "state": "",
+      "wbs": [
+        {
+          "type": "T&M",
+          "code": "12.20"
+        },
+        {
+          "type": "Project",
+          "code": "sds"
+        }
+      ],
+      "orpRelated": true,
+      "hyperlinks": [
+        {
+          "type": "Gainwell SharePoint",
+          "url": "https://google.com"
+        },
+        {
+          "type": "DHCS SNOW Link",
+          "url": "https://mygainwell.sharepoint.com.mcas.ms/sites/Medi-Cal/SitePages/Quick-Links.aspx"
+        }
+      ],
+      "description": "This proejc",
+      "tasks": [
+        {
+          "text": "another test"
+        },
+        {
+          "text": "Test"
+        }
+      ],
+      "dates": [
+        {
+          "type": "Start Date",
+          "value": "2026-05-02"
+        },
+        {
+          "type": "OCC Letter",
+          "value": "2026-05-06"
+        }
+      ],
+      "weeklyMeetingDay": "Monday",
+      "weeklyMeetingTime": "07:11",
+      "primaryVendor": "",
+      "projectStatus": "Pending",
+      "itmoPM": "",
+      "busOpsPM": "",
+      "programRequester": "",
+      "itAnalyst": "",
+      "cammiManager": "",
+      "businessAnalyst": "",
+      "testAnalyst": "",
+      "name2": "Transition to ICD-10 Code Set for SURGE, RAIS, ACMS, TPL and Recipient History CDRs ",
+      "busOpsDisciplines": [],
+      "confirmedBusOpsDisciplines": false,
+      "busOpsDisciplineConfirmedDate": "",
+      "busOpsDisciplineConfirmedBy": ""
+    },
+    {
+      "name": "SDN 25020",
+      "description": "SDN 25020 completes the ICD‑10 transition for CA‑MMIS by updating downstream systems, reports, and operational processes to fully support ICD‑10 while eliminating remaining ICD‑9 dependencies.",
+      "archived": false,
+      "weeklyMeeting": true,
+      "skippedAllTasks": true,
+      "orpRelated": true,
+      "state": "",
+      "wbs": [
+        {
+          "type": "Project",
+          "code": "vxcvx"
+        },
+        {
+          "type": "Project",
+          "code": "gdfgfd"
+        }
+      ],
+      "hyperlinks": [
+        {
+          "type": "Gainwell SharePoint",
+          "url": "kjk4"
+        },
+        {
+          "type": "DHCS SNOW Link",
+          "url": "https://dcammis.servicenowservices.com/now/nav/ui/classic/params/target/pm_project.do%3Fsys_id%3D18d382bf1bfaea1014deea0de54bcb73%26sysparm_view%3Dsdn_projects%26sysparm_record_target%3Dpm_project%26sysparm_record_row%3D1%26sysparm_record_rows%3D1%26sysparm_record_list%3Du_sdn_number%253D14d382bf1bfaea1014deea0de54bcb74%255Eu_dhcs_program%2521%253Ddenti-cal%255EORu_dhcs_program%253DNULL%255EORsys_class_name%253Dsc_req_item%255EORsys_class_name%253Dsc_request%255EORsys_class_name%253Dsc_task%255EORsys_class_name%253Dsysapproval_group%255EORDERBYshort_description%26sysparm_view%3Dsdn_projects"
+        }
+      ],
+      "members": [
+        {
+          "name": "Venkata Nainala",
+          "email": "venkata.nainala1@ibm.com",
+          "groups": [
+            "ITMO"
+          ],
+          "includeInEmail": true
+        },
+        {
+          "name": "Kevin Cruz",
+          "email": "kevin.c@gainwelltechnologies.com",
+          "groups": [
+            "BusOps"
+          ],
+          "includeInEmail": true
+        },
+        {
+          "name": "Karen Burnett",
+          "email": "karen.burnett@dhcs.ca.gov",
+          "groups": [
+            "DHCS"
+          ],
+          "includeInEmail": true
+        },
+        {
+          "name": "Michaella Londono",
+          "email": "michaella.londono@dhcs.ca.gov",
+          "groups": [
+            "DHCS"
+          ],
+          "includeInEmail": false
+        },
+        {
+          "name": "Joseph Basco",
+          "email": "joseph.basco@dhcs.ca.gov",
+          "groups": [
+            "DHCS"
+          ],
+          "includeInEmail": false
+        },
+        {
+          "name": "Anil Sadanandan",
+          "email": "anil.sadanandan@ibm.com",
+          "groups": [
+            "ITMO"
+          ],
+          "includeInEmail": false
+        },
+        {
+          "name": "Ajit Mandal",
+          "email": "ajit.mandal@ibm.com",
+          "groups": [
+            "ITMO"
+          ],
+          "includeInEmail": false
+        }
+      ],
+      "tasks": [
+        {
+          "text": "I need to do something else"
+        },
+        {
+          "text": "I need to make a report"
+        }
+      ],
+      "notes": "",
+      "dates": [
+        {
+          "type": "OCC Letter",
+          "value": "2026-05-03"
+        },
+        {
+          "type": "Kickoff Meeting",
+          "value": "2026-05-07"
+        },
+        {
+          "type": "SIT",
+          "value": "2026-05-14"
+        },
+        {
+          "type": "UAT",
+          "value": "2026-05-21"
+        }
+      ],
+      "weeklyMeetingDay": "Thursday",
+      "weeklyMeetingTime": "21:45",
+      "primaryVendor": "ITMO",
+      "projectStatus": "Pending",
+      "itmoPM": "Venkata Nainala",
+      "busOpsPM": "Kevin Cruz",
+      "programRequester": "",
+      "itAnalyst": "",
+      "cammiManager": "",
+      "businessAnalyst": "",
+      "testAnalyst": "",
+      "name2": "Transition to ICD-10 Code Set for SURGE, RAIS, ACMS, TPL and Recipient History CDRs",
+      "busOpsDisciplines": [
+        {
+          "type": "Training"
+        },
+        {
+          "type": "Publications"
+        }
+      ],
+      "confirmedBusOpsDisciplines": true,
+      "busOpsDisciplineConfirmedDate": "2026-05-05",
+      "busOpsDisciplineConfirmedBy": "Karen Burnett"
+    }
+  ],
+  "exportDate": "2026-05-04T19:51:49.384Z"
+}

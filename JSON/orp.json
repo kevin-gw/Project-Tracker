@@ -1,0 +1,198 @@
+{
+  "reportTitle": "ORP Related Projects Report",
+  "exportDate": "2026-05-07T18:19:18.890Z",
+  "projectCount": 6,
+  "projects": [
+    {
+      "Name 1": "SDN 25015",
+      "Name 2": "Update Policy for Status 9 (Temporary Suspended) Providers",
+      "Status": "Archived",
+      "Project Description": "Implement updates to CA‑MMIS to deny any claim when the ordering/referring or billing/rendering provider NPI is in status 9 (temporarily suspended) on the date of service, including a new denial message, to bring the system into compliance with CMS guidelines (SDN 25015).",
+      "Associated DCNs": [
+        "DCN 33693"
+      ],
+      "Project Phase": "Closing",
+      "Project State": "Closed Complete",
+      "Task Stage": "4-Transition",
+      "BusOps PM": "Kevin Cruz",
+      "Tasks": [],
+      "Dates": [
+        {
+          "type": "OCC Letter",
+          "date": "6/6/2025"
+        },
+        {
+          "type": "Start Date",
+          "date": "6/16/2025"
+        },
+        {
+          "type": "End Date",
+          "date": "4/29/2026"
+        }
+      ],
+      "Project Notes": "I found several emails in your mailbox that reference SDN 25015, including an explicit closure notification and the implementation notices that describe what was delivered. [Project SD...d Complete | Outlook], [Implementa...H STATUS 9 | Outlook], [Implementa...SDN 25015 | Outlook]Summary: how SDN 25015 endedSDN 25015 concluded by implementing the Status 9 (Temporary Suspended) provider policy changes in production (including new denial logic and a Phase 2 discrepancy report / CloudDocs handling), after which recurring project meetings were cancelled and the ServiceNow project record was formally moved to “Closed Complete.” [Implementa...H STATUS 9 | Outlook], [Implementa...SDN 25015 | Outlook], [Polivka, V...an in chat | Teams], [Project SD...d Complete | Outlook]What “done” looked like (end state captured in email)1) Formal project closure in ServiceNowYou received a ServiceNow notification email stating the project’s New State: Closed Complete for “SDN 25015 - Update Policy for Status 9 (Temporary Suspended) Providers” (Project PRJ0081146), updated 2026-04-29 14:37:36 PDT, updated by Arjan.Salimi@dhcs.ca.gov. [Project SD...d Complete | Outlook]2) Delivery/implementation completed (what was implemented)Your email trail includes SDN “Implementation Notice” messages showing the work went live in production in two parts:Implementation Notice (Phase 1) lists Implementation Date: 10/27/2025 and describes introducing new denial code 9257 to auto-deny claims when the provider has Effective Status Code “9” (Temporary Suspended), across multiple edit criteria (EC 0283–EC 0286). [Implementa...H STATUS 9 | Outlook]Implementation Notice (Phase 2) lists Implementation Date: 11/17/2025 and describes generating a new discrepancy report PS-O-956, transferring/storing it in CloudDocs, and sending an auto-generated email notification when discrepancies are found. [Implementa...SDN 25015 | Outlook]3) Operational wrap-up signals (meetings/tasks)A Teams message thread indicates the report was uploaded into CloudDocs PROD end of November and that meetings had been cancelled since then. [Polivka, V...an in chat | Teams]A ServiceNow task notification shows the “Production Deployment Request (Report PS-O-956)” moved to work in progress (with PROD Date 11/17/2025 included in the notification details). [Project SD...sk started | Outlook], [Project SD...sk started | Outlook]On the BusOps side, you replied “Closed” regarding BusOps ServiceNow tasks and documented that it was agreed early on that no BusOps work was required (no publications, training, claims, or research), unless something changed. [RE: SDN 25...Now Tasks | Outlook]A concise closeout timeline (from your email content)Aug–Sep 2025: Project status updates show requirements/AIA progressing and testing/implementation planning in-flight. [RE: SDN 25015 | Outlook]10/27/2025: Phase 1 implemented (denial code 9257 logic for Status 9 providers). [Implementa...H STATUS 9 | Outlook]10/30/2025: You note BusOps tasks were “Closed” based on agreement that no BusOps work was needed. [RE: SDN 25...Now Tasks | Outlook]11/17/2025: Phase 2 implemented (PS-O-956 discrepancy report + CloudDocs + notifications). [Implementa...SDN 25015 | Outlook]End of Nov 2025: Report uploaded to CloudDocs PROD and recurring meetings cancelled (per Teams thread). [Polivka, V...an in chat | Teams]04/29/2026: Project record formally changed to Closed Complete (ServiceNow notification). [Project SD...d Complete | Outlook]“How the project ended” (plain-English closeout)Based strictly on the email evidence: SDN 25015 ended after the required production changes were implemented (denials for Status 9 providers and the Phase 2 discrepancy reporting/CloudDocs process), project communications/meetings tapered off once the CloudDocs PROD upload was complete, and the project was later formally administratively closed as “Closed Complete” in ServiceNow."
+    },
+    {
+      "Name 1": "SDN 25013",
+      "Name 2": "Transition to ICD-10 Code Set for SURGE, RAIS, ACMS, TPL and Recipient History CDRs ",
+      "Status": "Active",
+      "Project Description": "DHCS is directing IBM to establish a toggleable ADHOC process for extracting Ordering, Referring, Rendering, and Attending provider details from claims data, while Gainwell coordinates a monthly communication plan for targeted provider outreach ahead of the activation of Ordering and Referring provider edits.",
+      "Associated DCNs": [
+        "DCN 33709",
+        "DCN 33759"
+      ],
+      "Project Phase": "Planning",
+      "Project State": "Work in Progress",
+      "Task Stage": "2-Elaboration",
+      "BusOps PM": "Kevin Cruz",
+      "Tasks": [
+        "Renew DCN 33759",
+        "Gainwell to provide feedback to IBM on their report",
+        "Gainwell to start developing new trend report per DHCS request",
+        "Gainwell to meet with Tom Klein to create directory in Azure File Share",
+        "All parties to meet on 5/14 to discuss and confirm expanded scope"
+      ],
+      "Dates": [
+        {
+          "type": "OCC Letter",
+          "date": "6/6/2025"
+        },
+        {
+          "type": "Start Date",
+          "date": "6/16/2025"
+        }
+      ],
+      "Project Notes": ""
+    },
+    {
+      "Name 1": "SDN 25029",
+      "Name 2": "Update Medi-Cal Policy to Require an Ordering Provider National Provider Identifier (NPI) on All Claims for Long Term Care (LTC) Services Provided by a LTC Facility",
+      "Status": "Active",
+      "Project Description": "DHCS has issued a System Development Notice directing IBM to update Medi-Cal LTC facility (claim type 2) claims to require an ordering provider NPI for dates of service beginning the first day of the month after publication, authorizing 80 hours for project initiation and requesting IBM’s formal SDN response per instructions.",
+      "Associated DCNs": [],
+      "Project Phase": "Planning",
+      "Project State": "Work in Progress",
+      "Task Stage": "2-Elaboration",
+      "BusOps PM": "Mary Childers",
+      "Tasks": [
+        "25029 is being worked.  We are finalizing requirements."
+      ],
+      "Dates": [
+        {
+          "type": "OCC Letter",
+          "date": "1/2/2026"
+        },
+        {
+          "type": "Start Date",
+          "date": "1/5/2026"
+        }
+      ],
+      "Project Notes": "25029 is being worked.  We are finalizing requirements."
+    },
+    {
+      "Name 1": "SDN 26006",
+      "Name 2": "Remove Medi-Cal Managed Care Division (MMCD) File.",
+      "Status": "Active",
+      "Project Description": "DHCS has issued an SDN directing IBM to modify CA‑MMIS to remove the MMCD file from the ORP Master File and discontinue its use in Medi‑Cal claims processing, authorizing 300 hours for the required project work and requesting IBM’s response per the enclosed instructions.",
+      "Associated DCNs": [],
+      "Project Phase": "Planning",
+      "Project State": "Work in Progress",
+      "Task Stage": "2-Elaboration",
+      "BusOps PM": "Kevin Cruz",
+      "Tasks": [
+        "Wait for IBM to deliver the updated/new screens",
+        "Once received, have T&E assess the new screens",
+        "Review all existing materials that reference PMF screens",
+        "Identify and document what has changed compared to prior PMF screens",
+        "Confirm whether changes mainly involve removal of ORP references",
+        "Leverage the SDN updates as a baseline, since some ORP cleanup was already addressed",
+        "If T&E identifies training impacts:",
+        "Require submission of a formal training request",
+        "Update training materials accordingly",
+        "Monitor for more finalized information from IBM",
+        "Proceed with next steps once finalized details are provided"
+      ],
+      "Dates": [
+        {
+          "type": "OCC Letter",
+          "date": "2/18/2026"
+        },
+        {
+          "type": "Start Date",
+          "date": "2/20/2026"
+        },
+        {
+          "type": "SIT",
+          "date": "5/28/2026"
+        },
+        {
+          "type": "UAT",
+          "date": "6/23/2026"
+        },
+        {
+          "type": "PROD",
+          "date": "7/27/2026"
+        }
+      ],
+      "Project Notes": "Hello Lindsay,\n\nFor 26006 we had our weekly meeting today. Here is the information you asked:\n\nProposed Dates:\nSIT: 5/28/2026\nUAT: 6/23/2026\nPROD: 7/27/2026\n\nThe proposed screens that are changing are PSS020, PSS031, PSS084, and PSS080.\n\nThis project is removing functionality, so certain options on screen will no longer appear.\n\nWhen they get closer, I asked IBM to provide to use the finalized screenshots that then users will see.\n\nAre we able to do a search on our side for SOPS referencing the above screen names? We can delete sections mentioning “MMCD OPR Provider”."
+    },
+    {
+      "Name 1": "SDN 26007",
+      "Name 2": "",
+      "Status": "Active",
+      "Project Description": "DHCS is directing IBM and Gainwell to modify CA‑MMIS to implement Medi‑Cal policy changes for Durable Medical Equipment and Clinical Laboratory providers, authorizing IBM 300 hours to initiate project activities.",
+      "Associated DCNs": [
+        "DCN 33891",
+        "DCN 33891.01"
+      ],
+      "Project Phase": "Planning",
+      "Project State": "Work in Progress",
+      "Task Stage": "2-Elaboration",
+      "BusOps PM": "Mary Childers",
+      "Tasks": [
+        "26007 is on informal hold pending decisions being discussed in 25029"
+      ],
+      "Dates": [
+        {
+          "type": "OCC Letter",
+          "date": "2/18/2026"
+        },
+        {
+          "type": "Start Date",
+          "date": "2/18/2026"
+        }
+      ],
+      "Project Notes": "26007 is on informal hold pending decisions being discussed in 25029"
+    },
+    {
+      "Name 1": "SDN 25022",
+      "Name 2": "Update ORP Enrollment Validation Lookup to include Medi-Cal Type 1 NPIs only. Remove Medicare enrollment info from tool.",
+      "Status": "Archived",
+      "Project Description": "DHCS is directing IBM to update CA-MMIS and the Medi-Cal Provider Portal by removing Medicare data from the ORP file, decommissioning the ORP inquiry tool and all related references, and fixing the “Questions on ORP” links, with an initial authorization of 300 hours for the work.",
+      "Associated DCNs": [
+        "DCN 33667",
+        "DCN 3667.01"
+      ],
+      "Project Phase": "Delivering",
+      "Project State": "Work in Progress",
+      "Task Stage": "4-Transition",
+      "BusOps PM": "Leda Lafler",
+      "Tasks": [],
+      "Dates": [
+        {
+          "type": "OCC Letter",
+          "date": "8/18/2025"
+        },
+        {
+          "type": "Start Date",
+          "date": "8/7/2025"
+        },
+        {
+          "type": "End Date",
+          "date": "5/20/2025"
+        }
+      ],
+      "Project Notes": "Implemented into production, nearing closed complete---Based on what’s in your mailbox and calendar, SDN 25022 looks “implemented” but not clearly “closed complete” yet—I can’t find any ServiceNow notification email that says “Project SDN 25022 changed to Closed Complete” (like you received for other SDNs), but I do see evidence it moved into PIR / post‑implementation activities and continued having meetings afterward. [RE: [Exter...RESCRIBING | Outlook], [Re: Implem...RESCRIBING | Outlook], [SDN 25022...al Meeting | Meeting]What I can confirm from enterprise recordsImplementation happened (go‑live): You have an RE: [External]Implementation Notice: SDN 25022 – REMOVE MEDICARE INFORMATION FROM THE ORDERING, REFERRING, AND PRESCRIBING (ORP) FILE that states an Implementation Date: 02/23/2026 and describes removing Medicare data from the ORP file and decommissioning related ORP functions. [RE: [Exter...RESCRIBING | Outlook]Post‑implementation review work was still underway: In the same email thread, Dheeraj M. Hegde explicitly notes “Appendix D will be updated along with CSD during the PIR (Post Implementation Review) phase.” That’s a strong indicator that—even after implementation—there were still formal closeout deliverables in flight. [Re: Implem...RESCRIBING | Outlook]Activity continued well after go‑live: Your calendar shows recurring SDN 25022 - Weekly External Meeting entries occurring in April 2026 (e.g., April 1, April 15, April 22). So at least through those dates, SDN 25022 still had scheduled governance touchpoints. [SDN 25022...al Meeting | Meeting], [SDN 25022...al Meeting | Meeting], [SDN 25022...al Meeting | Meeting]“Leda says it ended” may be about BusOps ownership/tasks, not the ITMO project state: There’s an email chain about closing BusOps ServiceNow tasks / ownership transfer, where you tell Dheeraj M. Hegde that for SDN 25022, ownership transferred to Lafler, Leda. [Re: SDN 25...Now Tasks | Outlook]What I cannot confirm from the data I can accessI did not find any email like the one you saw for SDN 25015 that explicitly states New State: Closed Complete for SDN 25022 / PRJ0081260. (I searched for “SDN 25022 Closed Complete” and “PRJ0081260 Closed Complete” patterns and none appeared in your results.) [Initial ba...22 created | Outlook], [RE: [Exter...RESCRIBING | Outlook], [Re: Implem...RESCRIBING | Outlook]I also did not find any email or file reference in your mailbox that explicitly mentions the 5/20 end date you’re seeing online.[9](https://mygainwell-my.sharepoint.com/personal/kevin_c_gainwelltechnologies_com/_layouts/15/Doc.aspx?action=edit&mobileredirect=true&wdorigin=Sharepoint&DefaultItemOpen=1&sourcedoc={7869aa29-c83f-40ea-8521-abdcfec38410}&wd=target(/SDN Meetings.one/)&wdpartid={9768ff0d-5629-01b0-235e-9162ef7486ad}{1}&wdsectionfileid={c5c48632-2b5e-451c-8c87-bf692d7667b1}) [RE: RE: RE...ID item#20 | Outlook]Practical interpretation (reconciling both signals)If Lafler, Leda is saying SDN 25022 “ended,” that can be true for the Business Ops workstream (e.g., publications/training/scripts/tasks completed or opted out / transferred). [Re: SDN 25...Now Tasks | Outlook], [RE: SDN 25...ate Needed | Outlook]But your “online records show ITMO still working” is also consistent with what I see: the project implemented on 02/23/2026, then proceeded into PIR and continued weekly meetings afterward—meaning it may not yet be formally Closed Complete in ServiceNow even if production changes are done. [RE: [Exter...RESCRIBING | Outlook], [Re: Implem...RESCRIBING | Outlook], [SDN 25022...al Meeting | Meeting]Fastest way to settle it with high confidenceBecause the “authoritative” indicator is usually the ServiceNow state change notice, the deciding evidence would be one of these:a ServiceNow email that says SDN 25022 → New State: Closed Complete, ora ServiceNow project record snapshot showing the current state and planned end date.If you paste the single line from the ServiceNow record that shows State + Planned End Date (no other details needed), I can tell you immediately whether it’s truly closed or just in PIR/closing activities."
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <title>Project Tracker</title>
-<link rel="icon" type="image/x-icon" href="favicon-pm3.png">
+<link rel="icon" type="image/x-icon" href="favicon-pm4.png">
 <style>
 
 :root {
@@ -114,7 +114,7 @@ button:active {
   padding: 8px 14px;
   border-radius: 12px;
 
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
 
@@ -126,6 +126,45 @@ button:active {
 
 .project-name-toast.show {
   opacity: 1;
+}
+
+.floating-search-btn,
+.floating-scroll-top-btn {
+  position: fixed;
+  top: 18px;
+  right: 38px;
+  z-index: 99998;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.15s ease, top 0.15s ease, right 0.15s ease;
+}
+
+.floating-search-btn.show,
+.floating-scroll-top-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.floating-search-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
 }
 
 
@@ -151,6 +190,8 @@ select:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
 }
+
+
 
 textarea {
   min-height: 70px;
@@ -280,17 +321,16 @@ textarea {
 
 /* Project Name 2: keep a clickable area even when empty */
 .project .project-name-secondary {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 8px;
+  display: inline-block;
+  padding: 2px 6px;
   border-radius: 8px;
 
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
 
-  min-width: 220px;
-  min-height: 30px;         /* ✅ gives it real clickable height when blank */
+  min-width: 200px;         /* lets flexbox shrink it */
+  min-height: 30px;         /* real clickable height when blank */
   line-height: 1.2;
   flex: 1 1 0;
   vertical-align: middle;
@@ -317,22 +357,9 @@ textarea {
   content: '';
 }
 
-/* Optional: make it obvious it's editable on hover */
-.project .project-name-secondary:hover {
-  background: rgba(79, 70, 229, 0.06);
-}
 
-.project .project-name-secondary {
-  display: inline-block;
-  padding: 2px 6px;
-  border-radius: 8px;
 
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-  min-width: 200px;                /* ← lets flexbox shrink it */
-  flex: 1 1 0;                 /* ← grow to fill, shrink freely */
-}
+
 
 
 .small {
@@ -358,6 +385,20 @@ textarea {
 }
 
 .wbs-item:active {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+/* Grab cursor: BusOps Disciplines, Tasks, Quick Notes, Member Info */
+.project .small-bulleted-disciplines > li,
+.project .task-card,
+.project .member-emails .bulleted-list > li {
+  cursor: grab;
+}
+
+.project .small-bulleted-disciplines > li:active,
+.project .task-card:active,
+.project .member-emails .bulleted-list > li:active {
   cursor: grabbing;
   opacity: 0.85;
 }
@@ -398,6 +439,27 @@ textarea {
   width: 16px;
   height: 16px;
   accent-color: var(--primary);
+}
+
+.chk-pill input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.radio-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.radio-group-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .chk-pill input[type="checkbox"]:disabled + span,
@@ -767,6 +829,8 @@ textarea {
   line-height: 1.35;
 }
 
+
+
 .editor-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -916,6 +980,22 @@ textarea {
   text-align: center;
 }
 
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+}
+
+.btn-danger:hover {
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
+}
+
 
 .rich-editor[data-placeholder]:empty::before {
   content: attr(data-placeholder);
@@ -938,31 +1018,15 @@ textarea {
 }
 
 /* ===== Drag drop indicator ===== */
-.drag-indicator-top,
-.drag-indicator-bottom {
-  position: relative;
-}
-
-.drag-indicator-top::before,
-.drag-indicator-bottom::after {
-  content: "";
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  height: 0;
-  border-top: 3px solid #2563eb; /* blue line */
+#dragDropIndicator {
+  position: fixed;
+  height: 3px;
+  background: #2563eb;
   border-radius: 999px;
   pointer-events: none;
-  z-index: 5;
+  z-index: 99997;
+  display: none;
   box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.10);
-}
-
-.drag-indicator-top::before {
-  top: -6px;
-}
-
-.drag-indicator-bottom::after {
-  bottom: -6px;
 }
 
 /* Description editable behavior like Name 2 */
@@ -996,6 +1060,9 @@ textarea {
 .project-description-editable.editing:empty::before {
   content: '';
 }
+
+
+
 </style>
 
 <body>
@@ -1028,6 +1095,9 @@ textarea {
       <option value="uncheckedMeetingRequired">Unchecked Meeting + Weekly Meeting Required</option>
       <option value="noTitleOrDesc">No Title or No Description</option>
       <option value="noDhcsSnow">No DHCS SNOW Link</option>
+      <option value="noWbs">No WBS Codes</option>
+      <option value="noGainwellSP">No Gainwell SharePoint Link</option>
+      <option value="noQuickNotes">No Quick Notes</option>
       <option value="hotProjects">Hot Projects</option>
       <option value="reviewGroup1">Review Group #1</option>
       <option value="reviewGroup2">Review Group #2</option>
@@ -1074,14 +1144,15 @@ textarea {
     <button onclick="exportData()">Export Data</button>
     <button onclick="openImportModal()">Import Data</button>
     <button onclick="checkStorage()" class="btn-secondary">Check Storage</button>
+    <button onclick="openSourceCodeModal()" class="btn-secondary">Show Source</button>
     <!-- Refactor later -->
     <button onclick="exportORPReport()">ORP Report Data</button>
     <label class="chk-pill" style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600;">
-      <input
-        type="checkbox"
-        id="wbsViewCheckbox"
-        onchange="toggleWBSView(this.checked)"
-      >
+      <input type="checkbox" id="essentialsViewCheckbox" onchange="toggleEssentialsView(this.checked)">
+      <span>Essentials View</span>
+    </label>
+    <label class="chk-pill" style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600;">
+      <input type="checkbox" id="wbsViewCheckbox" onchange="toggleWBSView(this.checked)">
       <span>WBS View</span>
     </label>
     <span id="visibleProjectCount" style="margin-left:4px; font-size:14px; font-weight:600; color:var(--text-muted); position:relative; top:9px">
@@ -1101,9 +1172,7 @@ textarea {
 <script>
 let projects = JSON.parse(localStorage.getItem('projects') || '[]');
 
-let viewMode = ['active', 'archived', 'all', 'orp', 'general', 'uncheckedMeeting', 'uncheckedMeetingRequired', 'noTitleOrDesc', 'noDhcsSnow', 'hotProjects', 'reviewGroup1', 'reviewGroup2', 'reviewGroup3', 'reviewGroup4', 'reviewGroup5', 'reviewGroup6', 'reviewGroup7'].includes(localStorage.getItem('viewMode'))
-? localStorage.getItem('viewMode')
-: 'active';
+let viewMode = ['active', 'archived', 'all', 'orp', 'general', 'uncheckedMeeting', 'uncheckedMeetingRequired', 'noTitleOrDesc', 'noDhcsSnow', 'noWbs', 'noGainwellSP', 'noQuickNotes', 'hotProjects', 'reviewGroup1', 'reviewGroup2', 'reviewGroup3', 'reviewGroup4', 'reviewGroup5', 'reviewGroup6', 'reviewGroup7'].includes(localStorage.getItem('viewMode'))? localStorage.getItem('viewMode'): 'active';
 
 
 let dragMemberProject = null;
@@ -1158,6 +1227,7 @@ let dragChatMessagesProject = null;
 let dragChatMessagesIndex = null;
 
 let wbsView = localStorage.getItem('wbsView') === 'true';
+let essentialsView = localStorage.getItem('essentialsView') === 'true' && !wbsView;
 
 let meetingMinutesAttendees = [];
 let dragMeetingAttendeeIndex = null;
@@ -1167,7 +1237,21 @@ let dragChatPersonIndex = null;
 
 let collapseMode = localStorage.getItem('collapseMode') || '';
 
+let notesObservers = [];
 
+
+
+/* Projects that always appear when a Day filter is selected */
+const ALWAYS_SHOWN_DAY_PROJECTS = ['General Project', 'SDN 25013'];
+
+function isAlwaysShownDayProject(p) {
+  return ALWAYS_SHOWN_DAY_PROJECTS.includes((p?.name || '').trim());
+}
+
+function pinnedDayRank(p) {
+  const idx = ALWAYS_SHOWN_DAY_PROJECTS.indexOf((p?.name || '').trim());
+  return idx === -1 ? ALWAYS_SHOWN_DAY_PROJECTS.length : idx;
+}
 
 function render() {
 
@@ -1206,8 +1290,9 @@ if (dayFilter) {
   renderOrder.sort((a, b) => {
     const pa = projects[a];
     const pb = projects[b];
-    if (pa.name === 'General Project' && pb.name !== 'General Project') return -1;
-    if (pb.name === 'General Project' && pa.name !== 'General Project') return 1;
+    const ra = pinnedDayRank(pa);
+    const rb = pinnedDayRank(pb);
+    if (ra !== rb) return ra - rb;
     return (pa.weeklyMeetingTime || '').localeCompare(pb.weeklyMeetingTime || '');
   });
 } else if (sortMode === 'alpha') {
@@ -1216,14 +1301,17 @@ if (dayFilter) {
   );
 }
 
+notesObservers.forEach(o => o.disconnect());
+notesObservers = [];
+
 container.innerHTML = '';
 
 renderOrder.forEach(i => {
   const p = projects[i];
 
   if (dayFilter) {
-    if (p.archived && p.name !== 'General Project') return;
-    if (p.name !== 'General Project' && !(p.weeklyMeeting && p.weeklyMeetingDay === dayFilter)) return;
+    if (p.archived && !isAlwaysShownDayProject(p)) return;
+    if (!isAlwaysShownDayProject(p) && !(p.weeklyMeeting && p.weeklyMeetingDay === dayFilter)) return;
   } else {
     // Normal viewMode filtering
     if (viewMode === 'active' && p.archived) return;
@@ -1234,6 +1322,9 @@ renderOrder.forEach(i => {
     if (viewMode === 'uncheckedMeetingRequired' && (p.archived || p.weeklyMeeting || p.noWeeklyMeetingRequired)) return;
     if (viewMode === 'noTitleOrDesc' && (p.archived || ((p.name2 || '').trim() && (p.description || '').trim()))) return;
     if (viewMode === 'noDhcsSnow' && (p.archived || (p.hyperlinks || []).some(l => l.type === 'DHCS SNOW Link'))) return;
+    if (viewMode === 'noWbs' && (p.archived || (p.wbs || []).length > 0)) return;
+    if (viewMode === 'noGainwellSP' && (p.archived || (p.hyperlinks || []).some(l => l.type === 'Gainwell SharePoint'))) return;
+    if (viewMode === 'noQuickNotes' && (p.archived || (p.quickNotes || []).length > 0)) return;
     if (viewMode === 'hotProjects' && (p.archived || !p.hotProject)) return;
     if (viewMode.startsWith('reviewGroup') && (p.archived || (p.dailyReviewGroup || '').trim() !== viewMode.replace('reviewGroup', ''))) return;
   }
@@ -1395,6 +1486,26 @@ onblur="saveDescriptionEdit(${i}, this)"
         ${memberOptions(p, p.busOpsDisciplineConfirmedBy)}
       </select>
     </label>
+
+    <!-- BusOps Opt In / Opt Out (single choice) -->
+    <div class="radio-group">
+      <span class="radio-group-label">Opt In:</span>
+      ${[
+        { v: 'optIn', t: 'BusOps Opt In' },
+        { v: 'optOut', t: 'BusOps Opt Out' }
+      ].map(opt => `
+        <label class="chk-pill" style="cursor:pointer;">
+          <input
+            type="radio"
+            name="busOpsOpt-${i}"
+            value="${opt.v}"
+            ${(p.busOpsOpt || '') === opt.v ? 'checked' : ''}
+            onchange="updateField(${i}, 'busOpsOpt', this.value)"
+          >
+          ${opt.t}
+        </label>
+      `).join('')}
+    </div>
   </div>
 
 
@@ -1748,6 +1859,8 @@ onblur="saveDescriptionEdit(${i}, this)"
     No Weekly Meeting Required
   </label>
 
+
+
 </div>
 
 <!-- Review Groups -->
@@ -1798,7 +1911,7 @@ onblur="saveDescriptionEdit(${i}, this)"
           >
             ${w.type}: ${w.code}
 
-            <button onclick="copyWBS('${w.code}')"
+            <button onclick="copyWBS('${escapeJs(w.code)}')"
                     style="font-size:11px; padding:2px 6px;">Copy</button>
 
             <button onclick="editWBS(${i}, ${idx})"
@@ -1810,78 +1923,9 @@ onblur="saveDescriptionEdit(${i}, this)"
         `).join('')}
       </ul>
 
-      <!-- Hyperlinks -->
-      <div class="section-header">Hyperlinks</div> 
-      <div class="row">
-        <select id="linkType-${i}">
-          <option value="">Select</option>
-          <option>Gainwell SharePoint</option>
-          <option>Load SNOW</option>
-          <option>DHCS SNOW Link</option>
-        </select>
-        <input placeholder="Hyperlink URL" id="linkUrl-${i}">
-        <button class="btn-shorter" onclick="addHyperlink(${i})">Add Link</button>
-      </div>
 
-      <ul class="small bulleted-list">
-        
-          ${(p.hyperlinks || []).map((l, idx) => `
-            <li
-              draggable="true"
-              class=""
-              ondragstart="linkDragStart(${i}, ${idx})"
-              ondragend="linkDragEnd()"
-              ondragover="handleDragIndicator(event, this)"
-              ondrop="linkDrop(${i}, ${idx})"
-            >
-              <span class="hyperlink-content">
-                <a href="${l.url}" target="_blank">${l.type}</a>
 
-                <button class="small-copy" onclick="copyHyperlink('${l.url}')"
-                        style="font-size:11px; padding:2px 8px;"><span style="position:relative; top: 1px;">⧉</span></button>
 
-                <button onclick="editHyperlink(${i}, ${idx})"
-                        style="font-size:11px; padding:2px 6px;">✏️</button>
-
-                <button onclick="deleteHyperlink(${i}, ${idx})"
-                        style="font-size:11px; padding:2px 6px;">🗑️</button>
-              </span>
-            </li>
-          `).join('')}
-      </ul>
-
-      <!-- Tasks -->
-      <div class="section-header">Tasks</div>
-      <div class="row">
-        <input class="add-task-input"
-          placeholder="Add task"
-          id="taskInput-${i}"
-          onkeydown="if(event.key==='Enter'){event.preventDefault(); addProjectTask(${i})}"
-        >
-        <button class="btn-shorter" onclick="addProjectTask(${i})">Add Task</button>
-      </div>
-
-      <ul class="bulleted-list">
-        ${(p.tasks || []).map((t, idx) => `
-          <li class="task-card"
-              draggable="true"
-              ondragstart="taskDragStart(${i}, ${idx})"
-              ondragend="taskDragEnd()"
-              ondragover="handleDragIndicator(event, this)"
-              ondrop="taskDrop(${i}, ${idx})">
-
-            <span class="task-content">
-              <span>${t.text}</span>
-
-              <button onclick="editProjectTask(${i}, ${idx})"
-                      style="font-size:11px; padding:2px 6px;">✏️</button>
-
-              <button onclick="deleteProjectTask(${i}, ${idx})"
-                      style="font-size:11px; padding:2px 6px;">🗑️</button>
-            </span>
-          </li>
-        `).join('')}
-      </ul>
 
     <!-- Dates -->
     <div class="section-header">Dates</div>
@@ -1962,7 +2006,9 @@ onblur="saveDescriptionEdit(${i}, this)"
           });
           
           return Object.keys(grouped).sort().map(team => `
-            <li class="member-email-li"><strong class="group-header-name">${displayName[team]}</strong> <button onclick="copyGroupEmails(${i}, '${team}')" style="font-size:11px; padding:2px 6px;">Copy Emails</button>
+          <li class="member-email-li"><strong class="group-header-name">${displayName[team]}</strong> <button onclick="copyGroupEmails(${i}, '${team}')" style="font-size:11px; padding:2px 6px;">Copy Emails</button>
+              <button onclick="checkAllGroupEmails(${i}, '${team}')" style="font-size:11px; padding:2px 6px;">Check All</button>
+              <button onclick="uncheckAllGroupEmails(${i}, '${team}')" style="font-size:11px; padding:2px 6px;">Uncheck All</button>
               <ul class="bulleted-list">
                 ${grouped[team].map(m => `
                 <li
@@ -1985,12 +2031,64 @@ onblur="saveDescriptionEdit(${i}, this)"
         })()}
     </ul>
 
+    <!-- Hyperlinks -->
+      <div class="section-header">Hyperlinks</div> 
+      <div class="row">
+        <select id="linkType-${i}">
+          <option value="">Select</option>
+          <option>DHCS SNOW Link</option>
+          <option>Gainwell SharePoint</option>
+          <option>Load SNOW</option>
+        </select>
+        <input placeholder="Hyperlink URL" id="linkUrl-${i}">
+        <button class="btn-shorter" onclick="addHyperlink(${i})">Add Link</button>
+      </div>
+
+      <ul class="small bulleted-list">
+        
+          ${(p.hyperlinks || []).map((l, idx) => `
+            <li
+              draggable="true"
+              class=""
+              ondragstart="linkDragStart(${i}, ${idx})"
+              ondragend="linkDragEnd()"
+              ondragover="handleDragIndicator(event, this)"
+              ondrop="linkDrop(${i}, ${idx})"
+            >
+              <span class="hyperlink-content">
+                ${linkAnchor(l.url, l.type)}
+
+                <button class="small-copy" onclick="copyHyperlink('${escapeJs(l.url)}')"
+                        style="font-size:11px; padding:2px 8px;"><span style="position:relative; top: 1px;">⧉</span></button>
+
+                <button onclick="editHyperlink(${i}, ${idx})"
+                        style="font-size:11px; padding:2px 6px;">✏️</button>
+
+                <button onclick="deleteHyperlink(${i}, ${idx})"
+                        style="font-size:11px; padding:2px 6px;">🗑️</button>
+              </span>
+            </li>
+          `).join('')}
+      </ul>
+
     <!-- Meeting Minutes -->
     <div class="section-header">Meeting Minutes</div>
 
     <div class="row">
       <button class="btn-shorter add-email-template" onclick="openMeetingMinutesModal(${i})">
         Add Meeting Minutes
+      </button>
+
+      <button class="btn-shorter add-email-template" onclick="copyAllMeetingTranscripts(${i})">
+        Copy All Transcripts
+      </button>
+
+      <button class="btn-shorter add-email-template" onclick="copyAllMeetingSummaries(${i})">
+        Copy All Summaries
+      </button>
+
+      <button class="btn-shorter add-email-template" onclick="copySelectedMeetingMinutes(${i})">
+        Copy Selected
       </button>
     </div>
 
@@ -2006,7 +2104,7 @@ onblur="saveDescriptionEdit(${i}, this)"
         >
           <span class="emailtpl-content">
             <span>
-              <span class="emailtpl-name">${escapeHtml(m.type || 'Meeting')}</span>
+              <span class="emailtpl-name">${escapeHtml(m.name || m.type || 'Meeting')}</span>
               <span class="small" style="margin-left:6px; color:var(--text-muted);">
                 ${m.date ? formatDateMDY(m.date) : 'No date'}
               </span>
@@ -2018,8 +2116,22 @@ onblur="saveDescriptionEdit(${i}, this)"
               })() : ''}
             </span>
 
+            <input type="checkbox" ${m.selected ? 'checked' : ''}
+            title="Include in Copy Selected"
+            onclick="event.stopPropagation()"
+            onmousedown="event.stopPropagation()"
+            onchange="toggleItemSelected(${i}, 'meetingMinutes', ${idx}, this.checked)"
+            style="cursor:pointer;">
+
             <button
-              onclick="event.stopPropagation(); openMeetingMinutesModal(${i}, ${idx})"
+            onclick="event.stopPropagation(); copyMeetingMinutesItem(${i}, ${idx})"
+            onmousedown="event.stopPropagation()"
+            draggable="false"
+            style="font-size:11px; padding:2px 6px;"
+          >Copy</button>
+
+          <button
+            onclick="event.stopPropagation(); openMeetingMinutesModal(${i}, ${idx})"
               onmousedown="event.stopPropagation()"
               draggable="false"
               style="font-size:11px; padding:2px 6px;"
@@ -2036,12 +2148,62 @@ onblur="saveDescriptionEdit(${i}, this)"
       `).join('')}
     </ul>
 
+    <!-- Tasks -->
+      <div class="section-header">Tasks</div>
+      <div class="row">
+        <input class="add-task-input"
+          placeholder="Add task"
+          id="taskInput-${i}"
+          onkeydown="if(event.key==='Enter'){event.preventDefault(); addProjectTask(${i})}"
+        >
+        <button class="btn-shorter" onclick="addProjectTask(${i})">Add Task</button>
+      <button class="btn-shorter" onclick="copySelectedTasks(${i})">Copy Selected</button>
+      </div>
+
+      <ul class="bulleted-list">
+        ${(p.tasks || []).map((t, idx) => `
+          <li class="task-card"
+              draggable="true"
+              ondragstart="taskDragStart(${i}, ${idx})"
+              ondragend="taskDragEnd()"
+              ondragover="handleDragIndicator(event, this)"
+              ondrop="taskDrop(${i}, ${idx})">
+
+            <span class="task-content">
+            <span>${t.text}</span>
+
+            <input type="checkbox" ${t.selected ? 'checked' : ''}
+              title="Include in Copy Selected"
+              onclick="event.stopPropagation()"
+              onmousedown="event.stopPropagation()"
+              onchange="toggleItemSelected(${i}, 'tasks', ${idx}, this.checked)"
+              style="cursor:pointer;">
+
+              <button onclick="event.stopPropagation(); copyTask(${i}, ${idx})"
+                    onmousedown="event.stopPropagation()"
+                    draggable="false"
+                    style="font-size:11px; padding:2px 6px;">Copy</button>
+
+            <button onclick="editProjectTask(${i}, ${idx})"
+                      style="font-size:11px; padding:2px 6px;">✏️</button>
+
+              <button onclick="deleteProjectTask(${i}, ${idx})"
+                      style="font-size:11px; padding:2px 6px;">🗑️</button>
+            </span>
+          </li>
+        `).join('')}
+      </ul>
+
     <!-- Chat Messages -->
     <div class="section-header">Chat Messages</div>
 
     <div class="row">
       <button class="btn-shorter add-email-template" onclick="openChatMessagesModal(${i})">
         Add Chat Message
+      </button>
+
+      <button class="btn-shorter add-email-template" onclick="copySelectedChatMessages(${i})">
+        Copy Selected
       </button>
     </div>
 
@@ -2062,12 +2224,29 @@ onblur="saveDescriptionEdit(${i}, this)"
     ? c.persons.map(p => p.name).join(', ')
     : 'Unknown'
 )}</span>
-              ${c.topic ? `
+<span class="small" style="margin-left:6px; color:var(--text-muted);">
+  ${c.date ? formatDateMDY(c.date) : 'No date'}
+</span>
+${c.topic ? `
                 <span class="small" style="margin-left:8px; color:var(--text-muted);">
                   — ${escapeHtml(c.topic.length > 80 ? c.topic.slice(0, 80) + '…' : c.topic)}
                 </span>
               ` : ''}
             </span>
+
+            <input type="checkbox" ${c.selected ? 'checked' : ''}
+            title="Include in Copy Selected"
+            onclick="event.stopPropagation()"
+            onmousedown="event.stopPropagation()"
+            onchange="toggleItemSelected(${i}, 'chatMessages', ${idx}, this.checked)"
+            style="cursor:pointer;">
+
+            <button
+              onclick="event.stopPropagation(); copyChatMessage(${i}, ${idx})"
+              onmousedown="event.stopPropagation()"
+              draggable="false"
+              style="font-size:11px; padding:2px 6px;"
+            >Copy</button>
 
             <button
               onclick="event.stopPropagation(); openChatMessagesModal(${i}, ${idx})"
@@ -2161,11 +2340,33 @@ ${(p.emailTemplates || []).map((t, idx) => `
     <div class="section-header">Quick Notes</div>
     <div class="row">
       <input class="add-task-input"
-        placeholder="Add quick note"
-        id="quickNoteInput-${i}"
-        onkeydown="if(event.key==='Enter'){event.preventDefault(); addQuickNote(${i})}"
+      placeholder="Add quick note"
+      id="quickNoteInput-${i}"
+      style="min-width: 420px;"
+      onkeydown="if(event.key==='Enter'){event.preventDefault(); addQuickNote(${i})}"
       >
-      <button class="btn-shorter" onclick="addQuickNote(${i})">Add Quick Note</button>
+        <input
+          id="quickNoteFrom-${i}"
+          placeholder="From (optional)"
+          list="quickNoteFromList-${i}"
+          style="width:170px;"
+          onkeydown="if(event.key==='Enter'){event.preventDefault(); addQuickNote(${i})}"
+        >
+        <datalist id="quickNoteFromList-${i}">
+          ${[...new Set((p.members || []).map(m => (m.name || '').trim()).filter(n => n && n !== 'No Name'))]
+            .map(n => `<option value="${escapeHtml(n)}"></option>`).join('')}
+        </datalist>
+        <input
+          type="date"
+          id="quickNoteDate-${i}"
+          title="Date (optional)"
+          style="cursor:pointer;"
+          onclick="openDatePicker(this)"
+          onkeydown="if(event.key==='Enter'){event.preventDefault(); addQuickNote(${i})}"
+        >
+        <button class="btn-shorter" onclick="addQuickNote(${i})">Add Quick Note</button>
+        <button class="btn-shorter" onclick="copyAllQuickNotes(${i})">Copy All Notes</button>
+      <button class="btn-shorter" onclick="copySelectedQuickNotes(${i})">Copy Selected</button>
     </div>
 
     <ul class="bulleted-list">
@@ -2178,7 +2379,19 @@ ${(p.emailTemplates || []).map((t, idx) => `
             ondrop="quickNoteDrop(${i}, ${idx})">
 
           <span class="task-content">
+            ${(n.date || n.from) ? `
+              <span class="small" style="color:var(--text-muted); white-space:nowrap;">
+                ${n.date ? formatDateMDY(n.date) : ''}${n.date && n.from ? ' — ' : (n.date ? ' —' : '')}${n.from ? escapeHtml(n.from) + ':' : ''}
+              </span>
+            ` : ''}
             <span>${escapeHtml(n.text)}</span>
+
+            <input type="checkbox" ${n.selected ? 'checked' : ''}
+              title="Include in Copy Selected"
+              onclick="event.stopPropagation()"
+              onmousedown="event.stopPropagation()"
+              onchange="toggleItemSelected(${i}, 'quickNotes', ${idx}, this.checked)"
+              style="cursor:pointer;">
 
             <button onclick="editQuickNote(${i}, ${idx})"
                     style="font-size:11px; padding:2px 6px;">✏️</button>
@@ -2203,6 +2416,8 @@ ${(p.emailTemplates || []).map((t, idx) => `
       <button class="btn-secondary" type="button" onclick="notesCmd(${i},'insertOrderedList')">1. List</button>
       <button class="btn-secondary" type="button" onclick="notesCmd(${i},'formatBlock','H3')">H3</button>
       <button class="btn-secondary" type="button" onclick="notesCmd(${i},'removeFormat')">Clear</button>
+      <button type="button" onclick="copyProjectNotes(${i})">Copy Project Notes</button>
+      <button class="btn-secondary" type="button" onclick="resetNotesHeight(${i})">Reset Height</button>
       <span class="small" style="color:var(--text-muted); margin-left:auto;">
         Paste from Outlook / Word to keep formatting
       </span>
@@ -2214,7 +2429,6 @@ ${(p.emailTemplates || []).map((t, idx) => `
     contenteditable="true"
     spellcheck="true"
     data-placeholder="Project notes"
-    oninput="saveProjectNotes(${i}, this)"
     onblur="saveProjectNotes(${i}, this)"
     >${notesToHtml(p.notes)}</div>
 
@@ -2224,8 +2438,6 @@ ${(p.emailTemplates || []).map((t, idx) => `
 
     container.appendChild(div);
 
-    setupProjectNameToast();
-
     // Remember notes height across refreshes
     const notesEl = div.querySelector(`#projectNotes-${i}`);
     if (notesEl) {
@@ -2233,19 +2445,26 @@ ${(p.emailTemplates || []).map((t, idx) => `
 
       requestAnimationFrame(() => {
         let lastHeight = notesEl.offsetHeight;
-        new ResizeObserver(() => {
+        const ro = new ResizeObserver(() => {
+          // Only persist a height the user explicitly dragged to
+          if (!notesEl.style.height) return;
+
           const h = notesEl.offsetHeight;
           if (h && h !== lastHeight) {
             lastHeight = h;
             projects[i].notesHeight = h;
             save();
           }
-        }).observe(notesEl);
+        });
+        ro.observe(notesEl);
+        notesObservers.push(ro);
       });
     }
 
   
   });
+  setupProjectNameToast();
+
   const visibleCount = container.querySelectorAll('.project').length;
 const visibleCountEl = document.getElementById('visibleProjectCount');
 if (visibleCountEl) visibleCountEl.textContent = `Projects in Current View: ${visibleCount}`;
@@ -2277,6 +2496,7 @@ function addProject() {
     weeklyMeetingDuration: '',
     weeklyMeetingTimezone:'PST',
     noWeeklyMeetingRequired: false,
+    busOpsOpt: '',
     skippedAllTasks:false,
     searchedEmailForLatestStatus:false,
     orpRelated:false,
@@ -2347,10 +2567,207 @@ function addProject() {
   localStorage.setItem('wbsView', 'false');
   const wbsCheckbox = document.getElementById('wbsViewCheckbox');
   if (wbsCheckbox) wbsCheckbox.checked = false;
+  setEssentialsView(false);
 
   document.getElementById('newProjectName').value = '';
   save();
   render();
+}
+
+/* ================================
+   SHOW SOURCE CODE
+================================ */
+
+let sourceCodeChunks = [];
+const SOURCE_CHUNK_SIZE = 2000;
+
+async function openSourceCodeModal() {
+  ensureSourceCodeModal();
+
+  const overlay = document.getElementById('sourceCodeModalOverlay');
+  overlay.style.display = 'flex';
+
+  const rows = document.getElementById('sourceCodeChunks');
+  if (rows) rows.innerHTML = '<div class="small" style="padding:12px; color:var(--text-muted);">Loading source…</div>';
+
+  let source = '';
+  let usedFallback = false;
+
+  try {
+    const res = await fetch(window.location.href, { cache: 'no-store' });
+    source = await res.text();
+  } catch (err) {
+    // file:// often blocks fetch — fall back to a cleaned DOM snapshot
+    usedFallback = true;
+    source = '<!DOCTYPE html>\n' + getStaticDomSnapshot();
+  }
+
+  buildSourceCodeChunks(source);
+  renderSourceCodeChunks(usedFallback);
+}
+
+/* Builds an outerHTML snapshot with runtime-injected content stripped out,
+   so the fallback export reflects the authored template instead of the
+   live, data-filled DOM (rendered projects + lazily-created modals). */
+function getStaticDomSnapshot() {
+  const clone = document.documentElement.cloneNode(true);
+
+  const projectList = clone.querySelector('#projectList');
+  if (projectList) projectList.innerHTML = '';
+
+  const runtimeOverlayIds = [
+    'sourceCodeModalOverlay',
+    'confirmDeleteOverlay',
+    'existingMemberModalOverlay',
+    'meetingMinutesModalOverlay',
+    'chatMessagesModalOverlay',
+    'emailTemplateModalOverlay',
+    'emailToPickerOverlay',
+    'emailCcPickerOverlay',
+    'meetingAttendeesPickerOverlay',
+    'chatPersonPickerOverlay',
+    'searchProjectsModalOverlay',
+    'copyToast',
+    'projectNameToast',
+    'floatingSearchBtn',
+    'floatingScrollTopBtn',
+    'genericConfirmOverlay',
+    'dragDropIndicator'
+  ];
+  runtimeOverlayIds.forEach(id => {
+    const el = clone.querySelector('#' + id);
+    if (el) el.remove();
+  });
+
+  return clone.outerHTML;
+}
+
+function closeSourceCodeModal() {
+  const overlay = document.getElementById('sourceCodeModalOverlay');
+  if (overlay) overlay.style.display = 'none';
+}
+
+function buildSourceCodeChunks(source) {
+  const lines = String(source || '').split(/\r?\n/);
+  sourceCodeChunks = [];
+
+  for (let i = 0; i < lines.length; i += SOURCE_CHUNK_SIZE) {
+    const slice = lines.slice(i, i + SOURCE_CHUNK_SIZE);
+    sourceCodeChunks.push({
+      startLine: i + 1,
+      endLine: Math.min(i + SOURCE_CHUNK_SIZE, lines.length),
+      text: slice.join('\n')
+    });
+  }
+}
+
+function renderSourceCodeChunks(usedFallback) {
+  const container = document.getElementById('sourceCodeChunks');
+  if (!container) return;
+
+  const totalLines = sourceCodeChunks.reduce((n, c) => n + (c.endLine - c.startLine + 1), 0);
+
+  const meta = document.getElementById('sourceCodeMeta');
+  if (meta) {
+    meta.textContent =
+      `${totalLines} lines • ${sourceCodeChunks.length} part(s) • ${SOURCE_CHUNK_SIZE} lines each` +
+      (usedFallback ? ' • ⚠ live DOM (fetch blocked)' : '');
+  }
+
+  if (sourceCodeChunks.length === 0) {
+    container.innerHTML = '<div class="small" style="padding:12px; color:var(--text-muted);">No source found</div>';
+    return;
+  }
+
+  container.innerHTML = sourceCodeChunks.map((c, idx) => `
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-bottom:1px solid var(--border-soft);">
+      <div>
+        <strong>Part ${idx + 1} of ${sourceCodeChunks.length}</strong>
+        <span class="small" style="color:var(--text-muted); margin-left:8px;">
+          Lines ${c.startLine}–${c.endLine}
+        </span>
+      </div>
+      <button class="btn-shorter" onclick="copySourceChunk(${idx})">
+        Copy Part ${idx + 1}
+      </button>
+    </div>
+  `).join('');
+}
+
+function copySourceChunk(index) {
+  const chunk = sourceCodeChunks[index];
+  if (!chunk) return;
+
+  const header = `Source Code Part ${index + 1} of ${sourceCodeChunks.length}\n\n`;
+
+  navigator.clipboard.writeText(header + chunk.text)
+    .then(() => showCopyToast(`Copied Part ${index + 1} (lines ${chunk.startLine}–${chunk.endLine})`))
+    .catch(() => showCopyToast('Copy failed'));
+}
+
+function copyAllSourceChunks() {
+  if (!sourceCodeChunks.length) {
+    showCopyToast('Nothing to copy');
+    return;
+  }
+  const all = sourceCodeChunks
+  .map((c, idx) => `Source Code Part ${idx + 1} of ${sourceCodeChunks.length}\n\n${c.text}`)
+  .join('\n\n');
+  navigator.clipboard.writeText(all)
+    .then(() => showCopyToast('Copied full source'))
+    .catch(() => showCopyToast('Copy failed'));
+}
+
+function ensureSourceCodeModal() {
+  let overlay = document.getElementById('sourceCodeModalOverlay');
+  if (overlay) return;
+
+  overlay = document.createElement('div');
+  overlay.id = 'sourceCodeModalOverlay';
+  overlay.className = 'modal-overlay';
+  overlay.style.display = 'none';
+
+  overlay.innerHTML = `
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sourceCodeModalTitle">
+      <div class="modal-header">
+        <div>
+          <div id="sourceCodeModalTitle" class="modal-title">Show Source</div>
+          <div class="modal-subtitle">
+            Copy the HTML source in ${SOURCE_CHUNK_SIZE}-line parts for LLMs
+            <span id="sourceCodeMeta" class="muted" style="margin-left:10px;"></span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn-tiny" onclick="copyAllSourceChunks()">Copy All</button>
+          <span class="modal-separator" style="color:var(--separator-hard); font-weight:600;">│</span>
+          <button class="btn-secondary" onclick="closeSourceCodeModal()">Close</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-list">
+          <div id="sourceCodeChunks" class="modal-rows"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div style="height:20px; display:flex;"></div>
+      </div>
+    </div>
+  `;
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeSourceCodeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (overlay.style.display === 'flex' && e.key === 'Escape') {
+      closeSourceCodeModal();
+    }
+  });
+
+  document.body.appendChild(overlay);
 }
 
 function normalizeProjects() {
@@ -2381,6 +2798,7 @@ function normalizeProjects() {
     p.busOpsDisciplineConfirmedBy ??= '';
     p.searchedEmailForLatestStatus ??= false;
     p.noWeeklyMeetingRequired ??= false;
+    p.busOpsOpt ??= '';
     p.dailyReviewGroup ??= '';
     p.hotProject ??= false;
     p.dcns ??= [];
@@ -2389,12 +2807,20 @@ function normalizeProjects() {
     p.projectPhase ??= '';
     p.chatMessages ??= [];
     p.quickNotes ??= [];
+    (p.quickNotes || []).forEach(n => {
+      n.from ??= '';
+      n.date ??= '';
+    });
     p.notesHeight ??= 0;
+    (p.hyperlinks || []).forEach(l => {
+      if (typeof l.url === 'string') l.url = l.url.trim().replace(/^["'\s]+|["'\s]+$/g, '');
+    });
     (p.emailTemplates || []).forEach(t => { t.toEmails ??= []; t.ccEmails ??= []; });
     // Add with the other meeting minutes normalizations
     (p.meetingMinutes || []).forEach(m => {
       if (typeof m.attendees === 'string') m.attendees = [];
       if (!Array.isArray(m.attendees)) m.attendees = [];
+      m.name ??= '';
     });
     // Add with the other chatMessages normalizations
 (p.chatMessages || []).forEach(c => {
@@ -2407,6 +2833,7 @@ function normalizeProjects() {
     delete c.person;
   }
   if (!Array.isArray(c.persons)) c.persons = [];
+  c.date ??= '';
 });
   });
 
@@ -2466,6 +2893,72 @@ function closeConfirmDeleteModal() {
   const overlay = document.getElementById('confirmDeleteOverlay');
   if (overlay) overlay.style.display = 'none';
   pendingDeleteIndex = null;
+}
+
+/* ================================
+   GENERIC CONFIRM DELETE
+================================ */
+
+let pendingConfirmAction = null;
+
+function ensureGenericConfirmModal() {
+  let overlay = document.getElementById('genericConfirmOverlay');
+  if (overlay) return;
+
+  overlay = document.createElement('div');
+  overlay.id = 'genericConfirmOverlay';
+  overlay.className = 'confirm-overlay';
+  overlay.style.display = 'none';
+  overlay.style.zIndex = '999999';
+
+  overlay.innerHTML = `
+    <div class="confirm-card" role="dialog" aria-modal="true">
+      <h3 id="genericConfirmTitle">Delete Item</h3>
+      <p id="genericConfirmMessage"></p>
+      <div class="confirm-actions">
+        <button class="btn-danger" onclick="genericConfirmYes()">Yes, Delete</button>
+        <button class="btn-secondary" onclick="closeGenericConfirmModal()">Cancel</button>
+      </div>
+    </div>
+  `;
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeGenericConfirmModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (overlay.style.display === 'flex' && e.key === 'Escape') {
+      e.stopPropagation();
+      closeGenericConfirmModal();
+    }
+  });
+
+  document.body.appendChild(overlay);
+}
+
+function confirmDelete(title, message, onYes) {
+  ensureGenericConfirmModal();
+
+  pendingConfirmAction = onYes;
+
+  const titleEl = document.getElementById('genericConfirmTitle');
+  const msgEl = document.getElementById('genericConfirmMessage');
+  if (titleEl) titleEl.textContent = title;
+  if (msgEl) msgEl.innerHTML = message;
+
+  document.getElementById('genericConfirmOverlay').style.display = 'flex';
+}
+
+function genericConfirmYes() {
+  const action = pendingConfirmAction;
+  closeGenericConfirmModal();
+  if (typeof action === 'function') action();
+}
+
+function closeGenericConfirmModal() {
+  const overlay = document.getElementById('genericConfirmOverlay');
+  if (overlay) overlay.style.display = 'none';
+  pendingConfirmAction = null;
 }
 
 function ensureConfirmDeleteModal() {
@@ -2576,9 +3069,17 @@ function addMember(i, name, email, groups) {
 }
 
 function deleteMember(projectIndex, memberIndex) {
-  projects[projectIndex].members.splice(memberIndex, 1);
-  save();
-  render();
+  const m = projects[projectIndex].members[memberIndex];
+
+  confirmDelete(
+    'Delete Member',
+    `Are you sure you want to remove <strong>${escapeHtml(m?.name || 'this member')}</strong>${m?.email ? ` (${escapeHtml(m.email)})` : ''}?`,
+    () => {
+      projects[projectIndex].members.splice(memberIndex, 1);
+      save();
+      render();
+    }
+  );
 }
 
 function toggleIncludeInEmail(projectIndex, memberIndex) {
@@ -2632,6 +3133,40 @@ function copyGroupEmails(projectIndex, group) {
     .catch(() => showCopyToast('Copy failed'));
 }
 
+function setGroupIncludeInEmail(projectIndex, group, checked) {
+  const key = normalizeGroupKey(group);
+  let changed = 0;
+
+  (projects[projectIndex].members || []).forEach(m => {
+    const inGroup = (m.groups || []).length
+      ? (m.groups || []).some(g => normalizeGroupKey(g) === key)
+      : key === normalizeGroupKey('No Group');
+
+    if (!inGroup) return;
+
+    // Never check members without a real email
+    if (checked && (!m.email || m.email.trim().toLowerCase() === 'no email')) return;
+
+    if (m.includeInEmail !== checked) {
+      m.includeInEmail = checked;
+      changed++;
+    }
+  });
+
+  save();
+  render();
+  showCopyToast(`${changed} member(s) ${checked ? 'checked' : 'unchecked'}`);
+}
+
+function checkAllGroupEmails(projectIndex, group) {
+  setGroupIncludeInEmail(projectIndex, group, true);
+}
+
+function uncheckAllGroupEmails(projectIndex, group) {
+  setGroupIncludeInEmail(projectIndex, group, false);
+}
+
+
 
 function copyWBS(code) {
   navigator.clipboard.writeText(code)
@@ -2674,7 +3209,7 @@ function deleteWBS(projectIndex, wbsIndex) {
 
 function addHyperlink(projectIndex) {
   const type = document.getElementById(`linkType-${projectIndex}`).value;
-  const url = document.getElementById(`linkUrl-${projectIndex}`).value.trim();
+  const url = document.getElementById(`linkUrl-${projectIndex}`).value.trim().replace(/^["'\s]+|["'\s]+$/g, '');
   if (!url) return;
   projects[projectIndex].hyperlinks = projects[projectIndex].hyperlinks || [];
   projects[projectIndex].hyperlinks.push({type, url});
@@ -2695,7 +3230,7 @@ function editHyperlink(projectIndex, linkIndex) {
   const url = prompt("Edit URL", link.url);
   if (url === null) return;
   link.type = type;
-  link.url = url.trim() || link.url;
+  link.url = url.trim().replace(/^["'\s]+|["'\s]+$/g, '') || link.url;
   save();
   render();
 }
@@ -2803,16 +3338,25 @@ function addProjectTask(projectIndex) {
   const text = input.value.trim();
   if (!text) return;
 
-  projects[projectIndex].tasks.push({ text });
+  projects[projectIndex].tasks.unshift({ text });
   input.value = '';
   save();
   render();
 }
 
 function deleteProjectTask(projectIndex, taskIndex) {
-  projects[projectIndex].tasks.splice(taskIndex, 1);
-  save();
-  render();
+  const task = projects[projectIndex].tasks[taskIndex];
+  const label = (task?.text || '').trim();
+
+  confirmDelete(
+    'Delete Task',
+    `Are you sure you want to delete <strong>${escapeHtml(label.length > 60 ? label.slice(0, 60) + '…' : label || 'this task')}</strong>?`,
+    () => {
+      projects[projectIndex].tasks.splice(taskIndex, 1);
+      save();
+      render();
+    }
+  );
 }
 
 function editProjectTask(projectIndex, taskIndex) {
@@ -2842,29 +3386,184 @@ function taskDragEnd() {
 
 function addQuickNote(projectIndex) {
   const input = document.getElementById(`quickNoteInput-${projectIndex}`);
-  const text = input.value.trim();
+  const fromEl = document.getElementById(`quickNoteFrom-${projectIndex}`);
+  const dateEl = document.getElementById(`quickNoteDate-${projectIndex}`);
+
+  const text = (input?.value || '').trim();
   if (!text) return;
 
-  projects[projectIndex].quickNotes.push({ text });
+  const from = (fromEl?.value || '').trim();
+  const date = (dateEl?.value || '').trim();
+
+  projects[projectIndex].quickNotes.unshift({ text, from, date });
+
   input.value = '';
+  if (fromEl) fromEl.value = '';
+  if (dateEl) dateEl.value = '';
+
   save();
   render();
 }
+
 
 function editQuickNote(projectIndex, noteIndex) {
   const note = projects[projectIndex].quickNotes[noteIndex];
+  if (!note) return;
+
   const next = prompt('Edit quick note', note.text);
   if (next === null) return;
 
+  const from = prompt('Edit From (leave blank for none)', note.from || '');
+  if (from === null) return;
+
+  let date = prompt('Edit Date (YYYY-MM-DD, leave blank for none)', note.date || '');
+  if (date === null) return;
+  date = date.trim();
+
+  if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    alert('Invalid date. Use YYYY-MM-DD or leave blank.');
+    return;
+  }
+
   note.text = next.trim() || note.text;
+  note.from = from.trim();
+  note.date = date;
+
   save();
   render();
 }
 
+
 function deleteQuickNote(projectIndex, noteIndex) {
-  projects[projectIndex].quickNotes.splice(noteIndex, 1);
-  save();
-  render();
+  const note = projects[projectIndex].quickNotes[noteIndex];
+  const label = (note?.text || '').trim();
+
+  confirmDelete(
+    'Delete Quick Note',
+    `Are you sure you want to delete <strong>${escapeHtml(label.length > 60 ? label.slice(0, 60) + '…' : label || 'this note')}</strong>?`,
+    () => {
+      projects[projectIndex].quickNotes.splice(noteIndex, 1);
+      save();
+      render();
+    }
+  );
+}
+
+function copyAllQuickNotes(projectIndex) {
+  const notes = (projects[projectIndex]?.quickNotes || [])
+    .filter(n => (n.text || '').trim())
+    .map(n => {
+      const date = n.date ? formatDateMDY(n.date) : '';
+      const from = (n.from || '').trim();
+      const text = n.text.trim();
+
+      if (date && from) return `${date} — ${from}: ${text}`;
+      if (date)         return `${date} — ${text}`;
+      if (from)         return `${from}: ${text}`;
+      return text;
+    });
+
+  if (!notes.length) {
+    showCopyToast('No quick notes to copy');
+    return;
+  }
+
+  navigator.clipboard.writeText(notes.map(t => `• ${t}`).join('\n'))
+    .then(() => showCopyToast(`Copied ${notes.length} quick note(s)`))
+    .catch(() => showCopyToast('Copy failed'));
+}
+
+/* ================================
+   SELECTED ITEMS (checkbox + Copy Selected)
+================================ */
+
+function toggleItemSelected(projectIndex, listKey, idx, checked) {
+  const item = projects[projectIndex]?.[listKey]?.[idx];
+  if (!item) return;
+  item.selected = !!checked;
+  save();   // no render, so no scroll jump
+}
+
+function getSelectedItems(projectIndex, listKey) {
+  return (projects[projectIndex]?.[listKey] || []).filter(x => x && x.selected);
+}
+
+function copyPlainText(text, okMsg) {
+  navigator.clipboard.writeText(text)
+    .then(() => showCopyToast(okMsg))
+    .catch(() => showCopyToast('Copy failed'));
+}
+
+function formatQuickNoteLine(n) {
+  const date = n.date ? formatDateMDY(n.date) : '';
+  const from = (n.from || '').trim();
+  const text = (n.text || '').trim();
+
+  if (date && from) return `${date} — ${from}: ${text}`;
+  if (date)         return `${date} — ${text}`;
+  if (from)         return `${from}: ${text}`;
+  return text;
+}
+
+function copySelectedTasks(projectIndex) {
+  const lines = getSelectedItems(projectIndex, 'tasks')
+    .map(t => (t.text || '').trim())
+    .filter(Boolean);
+
+  if (!lines.length) { showCopyToast('No tasks selected'); return; }
+  copyPlainText(lines.map(t => `• ${t}`).join('\n'), `Copied ${lines.length} task(s)`);
+}
+
+function copySelectedQuickNotes(projectIndex) {
+  const lines = getSelectedItems(projectIndex, 'quickNotes')
+    .filter(n => (n.text || '').trim())
+    .map(formatQuickNoteLine);
+
+  if (!lines.length) { showCopyToast('No quick notes selected'); return; }
+  copyPlainText(lines.map(t => `• ${t}`).join('\n'), `Copied ${lines.length} quick note(s)`);
+}
+
+function formatChatMessageBlock(c) {
+  const people = (c.persons || []).map(p => p.name).filter(Boolean).join(', ') || 'Unknown';
+  const topic = (c.topic || '').trim();
+  const date = c.date ? formatDateMDY(c.date) : '';
+  const header = [date, people].filter(Boolean).join(' — ') + (topic ? ` — ${topic}` : '');
+  const parts = [header];
+
+  if ((c.messages || '').trim()) parts.push(`Messages:\n${c.messages.trim()}`);
+  if ((c.summary || '').trim())  parts.push(`Summary:\n${c.summary.trim()}`);
+  return parts.join('\n\n');
+}
+
+function copySelectedChatMessages(projectIndex) {
+  const blocks = getSelectedItems(projectIndex, 'chatMessages').map(formatChatMessageBlock);
+
+  if (!blocks.length) { showCopyToast('No chat messages selected'); return; }
+  copyPlainText(blocks.join('\n\n----------\n\n'), `Copied ${blocks.length} chat message(s)`);
+}
+
+function copyChatMessage(projectIndex, idx) {
+  const c = projects[projectIndex]?.chatMessages?.[idx];
+  if (!c) return;
+  copyPlainText(formatChatMessageBlock(c), 'Chat message copied');
+}
+
+function copySelectedMeetingMinutes(projectIndex) {
+  if (!getSelectedItems(projectIndex, 'meetingMinutes').length) {
+    showCopyToast('No meeting minutes selected');
+    return;
+  }
+  copyAllMeetingSummaries(projectIndex, true);
+}
+
+function copyTask(projectIndex, idx) {
+  const text = (projects[projectIndex]?.tasks?.[idx]?.text || '').trim();
+  if (!text) { showCopyToast('Nothing to copy'); return; }
+  copyPlainText(text, 'Task copied');
+}
+
+function copyMeetingMinutesItem(projectIndex, idx) {
+  copyAllMeetingSummaries(projectIndex, false, idx);
 }
 
 function quickNoteDragStart(projectIndex, noteIndex) {
@@ -2887,36 +3586,72 @@ function quickNoteDrop(projectIndex, targetIndex) {
 
 let currentDropPosition = 'before';
 
-function clearDragIndicators() {
-  document
-    .querySelectorAll('.drag-indicator-top, .drag-indicator-bottom')
-    .forEach(el => {
-      el.classList.remove('drag-indicator-top', 'drag-indicator-bottom');
-    });
+let currentDragEl = null;
 
+document.addEventListener('dragstart', (e) => {
+  const node = e.target;
+  currentDragEl = (node && node.nodeType === 1) ? node : null;
+}, true);
+
+function ensureDragDropIndicator() {
+  let bar = document.getElementById('dragDropIndicator');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'dragDropIndicator';
+    document.body.appendChild(bar);
+  }
+  return bar;
+}
+
+function clearDragIndicators() {
+  const bar = document.getElementById('dragDropIndicator');
+  if (bar) bar.style.display = 'none';
+
+  currentDragEl = null;
   currentDropPosition = 'before';
 }
 
 function handleDragIndicator(event, el) {
   event.preventDefault();
+  event.stopPropagation();   // nested lists must not double-handle
 
   if (!el) return;
 
+  const bar = ensureDragDropIndicator();
   const rect = el.getBoundingClientRect();
   const midpoint = rect.top + rect.height / 2;
   const placeAfter = event.clientY > midpoint;
 
-  // clear old indicator first
-  document
-    .querySelectorAll('.drag-indicator-top, .drag-indicator-bottom')
-    .forEach(node => {
-      if (node !== el) {
-        node.classList.remove('drag-indicator-top', 'drag-indicator-bottom');
-      }
-    });
+  // No indicator when the drop would not reorder anything
+  if (currentDragEl) {
+    const sameList = currentDragEl.parentElement === el.parentElement;
+    const isSelf = el === currentDragEl;
+    const isNeighborNoOp =
+      (placeAfter && el.nextElementSibling === currentDragEl) ||
+      (!placeAfter && el.previousElementSibling === currentDragEl);
 
-  el.classList.toggle('drag-indicator-top', !placeAfter);
-  el.classList.toggle('drag-indicator-bottom', placeAfter);
+    if (!sameList || isSelf || isNeighborNoOp) {
+      bar.style.display = 'none';
+      return;
+    }
+  }
+
+  // Center the line in the gap between this row and its neighbor
+  const neighbor = placeAfter ? el.nextElementSibling : el.previousElementSibling;
+  const edge = placeAfter ? rect.bottom : rect.top;
+
+  let y = edge;
+  if (neighbor) {
+    const nRect = neighbor.getBoundingClientRect();
+    y = placeAfter
+      ? (rect.bottom + nRect.top) / 2
+      : (nRect.bottom + rect.top) / 2;
+  }
+
+  bar.style.top = (y - 1.5) + 'px';
+  bar.style.left = rect.left + 'px';
+  bar.style.width = rect.width + 'px';
+  bar.style.display = 'block';
 
   currentDropPosition = placeAfter ? 'after' : 'before';
 }
@@ -3207,9 +3942,17 @@ function editBusOpsDiscipline(projectIndex, index) {
 }
 
 function deleteBusOpsDiscipline(projectIndex, index) {
-  projects[projectIndex].busOpsDisciplines.splice(index, 1);
-  save();
-  render();
+  const d = projects[projectIndex].busOpsDisciplines[index];
+
+  confirmDelete(
+    'Delete Discipline',
+    `Are you sure you want to delete <strong>${escapeHtml(d?.type || 'this discipline')}</strong>?`,
+    () => {
+      projects[projectIndex].busOpsDisciplines.splice(index, 1);
+      save();
+      render();
+    }
+  );
 }
 
 /* Drag & Drop */
@@ -3634,6 +4377,20 @@ function escapeHtml(str) {
   }[s]));
 }
 
+/* Builds a safe anchor without inline tag literals */
+function linkAnchor(url, label) {
+  const open = '<' + 'a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">';
+  return open + escapeHtml(label) + '<' + '/a>';
+}
+
+/* Safe JS string literal for inline onclick handlers */
+function escapeJs(str) {
+  return String(str)
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/\r?\n/g, '\\n');
+}
+
 /* ================================
    ASSOCIATED DCNs
 ================================ */
@@ -3883,6 +4640,51 @@ function ensureExistingMemberModal() {
    MEETING MINUTES
 ================================ */
 
+/** Opens the native date picker when the field itself is clicked */
+function openDatePicker(el) {
+  if (!el) return;
+  try {
+    if (typeof el.showPicker === 'function') el.showPicker();
+  } catch {}
+}
+
+/** Keeps a textarea scrolled to the top after a paste instead of jumping to the end */
+function keepScrollAtTopAfterPaste(el) {
+  if (!el) return;
+  setTimeout(() => {
+    try {
+      el.selectionStart = 0;
+      el.selectionEnd = 0;
+    } catch {}
+    el.scrollTop = 0;
+  }, 0);
+}
+
+/** Same idea for rich (contenteditable) editors: caret to start + scroll back to the top */
+function keepRichEditorAtTopAfterPaste(el) {
+  if (!el) return;
+  setTimeout(() => {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      range.collapse(true);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch {}
+
+    el.scrollTop = 0;
+
+    // Scroll the modal body so the toolbar + top of the summary are visible
+    const scroller = el.closest('.modal-body');
+    const anchor = el.previousElementSibling || el;
+    if (scroller) {
+      scroller.scrollTop +=
+        anchor.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12;
+    }
+  }, 0);
+}
+
 function meetingMinutesDragStart(projectIndex, idx) {
   dragMeetingMinutesProject = projectIndex;
   dragMeetingMinutesIndex = idx;
@@ -3911,20 +4713,30 @@ function openMeetingMinutesModal(projectIndex, meetingIndex = null) {
   const project = projects[projectIndex];
   const item = isEdit ? (project.meetingMinutes || [])[meetingIndex] : null;
 
+  const nameEl = document.getElementById('meetingMinutesName');
   const typeEl = document.getElementById('meetingMinutesType');
   const dateEl = document.getElementById('meetingMinutesDate');
 
   const transcriptEl = document.getElementById('meetingMinutesTranscript');
   const summaryEl = document.getElementById('meetingMinutesSummary');
 
+  if (nameEl) nameEl.value = item?.name || '';
   if (typeEl) typeEl.value = item?.type || '';
   if (dateEl) dateEl.value = item?.date || '';
   meetingMinutesAttendees = item?.attendees ? JSON.parse(JSON.stringify(item.attendees)) : [];
 renderMeetingAttendeesList();
   if (transcriptEl) transcriptEl.value = item?.transcript || '';
-  if (summaryEl) summaryEl.value = item?.summary || '';
+  if (summaryEl) summaryEl.innerHTML = notesToHtml(item?.summary || '');
 
-  setTimeout(() => typeEl?.focus(), 0);
+  // Always open scrolled to the top (modal is reused, so reset any prior scroll)
+  const modalBody = overlay.querySelector('.modal-body');
+  if (modalBody) modalBody.scrollTop = 0;
+  if (transcriptEl) transcriptEl.scrollTop = 0;
+
+  setTimeout(() => {
+    typeEl?.focus({ preventScroll: true });
+    if (modalBody) modalBody.scrollTop = 0;
+  }, 0);
 }
 
 function closeMeetingMinutesModal() {
@@ -3936,17 +4748,20 @@ function closeMeetingMinutesModal() {
 }
 
 function clearMeetingMinutesModal() {
+  const nameEl = document.getElementById('meetingMinutesName');
   const typeEl = document.getElementById('meetingMinutesType');
+
   const dateEl = document.getElementById('meetingMinutesDate');
   meetingMinutesAttendees = [];
 renderMeetingAttendeesList();
   const transcriptEl = document.getElementById('meetingMinutesTranscript');
   const summaryEl = document.getElementById('meetingMinutesSummary');
 
+  if (nameEl) nameEl.value = '';
   if (typeEl) typeEl.value = '';
   if (dateEl) dateEl.value = '';
   if (transcriptEl) transcriptEl.value = '';
-  if (summaryEl) summaryEl.value = '';
+  if (summaryEl) summaryEl.innerHTML = '';
 
   showCopyToast('Cleared');
 }
@@ -3954,11 +4769,12 @@ renderMeetingAttendeesList();
 function saveMeetingMinutesFromModal() {
   if (meetingMinutesModalProjectIndex == null) return;
 
+  const name = (document.getElementById('meetingMinutesName')?.value || '').trim();
   const type = (document.getElementById('meetingMinutesType')?.value || '').trim();
   const date = (document.getElementById('meetingMinutesDate')?.value || '').trim();
   const attendees = JSON.parse(JSON.stringify(meetingMinutesAttendees));
   const transcript = (document.getElementById('meetingMinutesTranscript')?.value || '').trim();
-  const summary = (document.getElementById('meetingMinutesSummary')?.value || '').trim();
+  const summary = sanitizeHtml(document.getElementById('meetingMinutesSummary')?.innerHTML || '');
 
   if (!type) {
     showCopyToast('Meeting Type is required');
@@ -3970,6 +4786,7 @@ function saveMeetingMinutesFromModal() {
   project.meetingMinutes = project.meetingMinutes || [];
 
   const payload = {
+    name,
     type,
     date,
     attendees,
@@ -3977,10 +4794,12 @@ function saveMeetingMinutesFromModal() {
     summary
   };
 
+
   if (meetingMinutesModalEditIndex === null) {
-    project.meetingMinutes.push(payload);
+    project.meetingMinutes.unshift(payload);
     showCopyToast('Meeting minutes added');
   } else {
+    payload.selected = !!project.meetingMinutes[meetingMinutesModalEditIndex]?.selected;
     project.meetingMinutes[meetingMinutesModalEditIndex] = payload;
     showCopyToast('Meeting minutes updated');
   }
@@ -3991,9 +4810,87 @@ function saveMeetingMinutesFromModal() {
 }
 
 function deleteMeetingMinutes(projectIndex, meetingIndex) {
-  projects[projectIndex].meetingMinutes.splice(meetingIndex, 1);
-  save();
-  render();
+  const m = projects[projectIndex].meetingMinutes[meetingIndex];
+  const label = (m?.name || m?.type || 'this meeting').trim();
+  const date = m?.date ? ` — ${formatDateMDY(m.date)}` : '';
+
+  confirmDelete(
+    'Delete Meeting Minutes',
+    `Are you sure you want to delete <strong>${escapeHtml(label)}${escapeHtml(date)}</strong>?`,
+    () => {
+      projects[projectIndex].meetingMinutes.splice(meetingIndex, 1);
+      save();
+      render();
+    }
+  );
+}
+
+function buildMeetingMinutesBlocks(projectIndex, field) {
+  const list = projects[projectIndex]?.meetingMinutes || [];
+
+  return list
+    .map(m => {
+      const text = (m[field] || '').trim();
+      if (!text) return null;
+
+      const label = (m.name || m.type || 'Meeting').trim();
+      const date = m.date ? formatDateMDY(m.date) : 'No date';
+
+      return `${label} — ${date}\n\n${text}`;
+    })
+    .filter(Boolean);
+}
+
+function copyAllMeetingTranscripts(projectIndex) {
+  const blocks = buildMeetingMinutesBlocks(projectIndex, 'transcript');
+
+  if (!blocks.length) {
+    showCopyToast('No transcripts to copy');
+    return;
+  }
+
+  navigator.clipboard.writeText(blocks.join('\n\n----------\n\n'))
+    .then(() => showCopyToast(`Copied ${blocks.length} transcript(s)`))
+    .catch(() => showCopyToast('Copy failed'));
+}
+
+/** Toolbar command scoped to the Meeting Minutes summary editor */
+function meetingSummaryCmd(cmd, value = null) {
+  const el = document.getElementById('meetingMinutesSummary');
+  if (el) el.focus();
+  document.execCommand(cmd, false, value);
+}
+
+function copyAllMeetingSummaries(projectIndex, onlySelected = false, onlyIndex = null) {
+  const list = (projects[projectIndex]?.meetingMinutes || [])
+    .filter((m, idx) => onlyIndex !== null ? idx === onlyIndex : (!onlySelected || m.selected));
+
+  const blocks = list
+    .map(m => {
+      const html = notesToHtml(m.summary || '');
+      if (!htmlToPlainText(html)) return null;
+
+      const rawLabel = (m.name || m.type || 'Meeting').trim();
+      const date = m.date ? formatDateMDY(m.date) : 'No date';
+
+      return {
+        html: `<p><strong>${escapeHtml(rawLabel)} — ${date}</strong></p><div>${html}</div>`,
+        text: `${rawLabel} — ${date}\n${htmlToTextWithLineBreaks(html)}`
+      };
+    })
+    .filter(Boolean);
+
+  if (!blocks.length) {
+    showCopyToast('No summaries to copy');
+    return;
+  }
+
+  copyRichHtml(
+    blocks.map(b => b.html).join('<hr>'),
+    blocks.map(b => b.text).join('\n\n----------\n\n')
+  )
+    .then(rich => showCopyToast(`Copied ${blocks.length} summary/summaries ${rich ? '(rich)' : '(plain)'}`))
+    .catch(() => showCopyToast('Copy failed'));
 }
 
 function ensureMeetingMinutesModal() {
@@ -4022,6 +4919,9 @@ function ensureMeetingMinutesModal() {
       </div>
 
       <div class="modal-body" style="max-height:75vh; overflow:auto;">
+        <label class="small" style="font-weight:700;">Name</label>
+        <input id="meetingMinutesName" class="modal-search" placeholder="e.g., ORP Weekly Sync" />
+
         <label class="small" style="font-weight:700;">Type</label>
         <select id="meetingMinutesType" class="modal-search">
           <option value="">Select</option>
@@ -4036,7 +4936,7 @@ function ensureMeetingMinutesModal() {
         </select>
 
         <label class="small" style="font-weight:700;">Date</label>
-        <input id="meetingMinutesDate" type="date" class="modal-search" />
+        <input id="meetingMinutesDate" type="date" class="modal-search" onclick="openDatePicker(this)" />
 
         <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
           <label class="small" style="font-weight:700; margin:0;">Attendees</label>
@@ -4052,15 +4952,33 @@ function ensureMeetingMinutesModal() {
           class="modal-search"
           placeholder="Paste or type transcript"
           style="min-height:150px; resize:vertical;"
-        ></textarea>
+          onpaste="keepScrollAtTopAfterPaste(this)"
+          ></textarea>
 
         <label class="small" style="font-weight:700;">Summary</label>
-        <textarea
-          id="meetingMinutesSummary"
-          class="modal-search"
-          placeholder="Add a concise summary"
-          style="min-height:220px; resize:vertical;"
-        ></textarea>
+
+        <div class="editor-toolbar">
+          <button class="btn-secondary" type="button" onclick="meetingSummaryCmd('bold')"><b>B</b></button>
+          <button class="btn-secondary" type="button" onclick="meetingSummaryCmd('italic')"><i>I</i></button>
+          <button class="btn-secondary" type="button" onclick="meetingSummaryCmd('underline')"><u>U</u></button>
+          <button class="btn-secondary" type="button" onclick="meetingSummaryCmd('insertUnorderedList')">&bull; List</button>
+          <button class="btn-secondary" type="button" onclick="meetingSummaryCmd('insertOrderedList')">1. List</button>
+          <button class="btn-secondary" type="button" onclick="meetingSummaryCmd('formatBlock','H3')">H3</button>
+          <button class="btn-secondary" type="button" onclick="meetingSummaryCmd('removeFormat')">Clear format</button>
+          <span class="small" style="color:var(--text-muted); margin-left:auto;">
+            Paste from Word / Outlook to keep formatting and tables
+          </span>
+        </div>
+
+        <div
+        id="meetingMinutesSummary"
+        class="rich-editor"
+        contenteditable="true"
+        spellcheck="true"
+        data-placeholder="Add a concise summary"
+        style="min-height:520px;"
+        onpaste="keepRichEditorAtTopAfterPaste(this)"
+      ></div>
       </div>
 
       <div class="modal-footer">
@@ -4125,11 +5043,13 @@ renderChatPersonsList();
   const summaryEl = document.getElementById('chatMessagesSummary');
 
 
+  const dateEl = document.getElementById('chatMessagesDate');
+  if (dateEl) dateEl.value = item?.date || '';
   if (topicEl) topicEl.value = item?.topic || '';
   if (messagesEl) messagesEl.value = item?.messages || '';
   if (summaryEl) summaryEl.value = item?.summary || '';
 
-  setTimeout(() => personEl?.focus(), 0);
+  setTimeout(() => document.getElementById('chatMessagesTopic')?.focus(), 0);
 }
 
 function closeChatMessagesModal() {
@@ -4148,7 +5068,10 @@ function clearChatMessagesModal() {
   const summaryEl = document.getElementById('chatMessagesSummary');
 
 
+  const dateEl = document.getElementById('chatMessagesDate');
+  if (dateEl) dateEl.value = '';
   if (topicEl) topicEl.value = '';
+
   if (messagesEl) messagesEl.value = '';
   if (summaryEl) summaryEl.value = '';
 
@@ -4162,6 +5085,7 @@ function saveChatMessagesFromModal() {
   const topic = (document.getElementById('chatMessagesTopic')?.value || '').trim();
   const messages = (document.getElementById('chatMessagesMessages')?.value || '').trim();
   const summary = (document.getElementById('chatMessagesSummary')?.value || '').trim();
+  const date = (document.getElementById('chatMessagesDate')?.value || '').trim();
 
 if (!persons.length) {
   showCopyToast('At least one person is required — use Add People');
@@ -4173,15 +5097,17 @@ if (!persons.length) {
 
   const payload = {
     persons,
+    date,
     topic,
     messages,
     summary
   };
 
   if (chatMessagesModalEditIndex === null) {
-    project.chatMessages.push(payload);
+    project.chatMessages.unshift(payload);
     showCopyToast('Chat message added');
   } else {
+    payload.selected = !!project.chatMessages[chatMessagesModalEditIndex]?.selected;
     project.chatMessages[chatMessagesModalEditIndex] = payload;
     showCopyToast('Chat message updated');
   }
@@ -4192,9 +5118,20 @@ if (!persons.length) {
 }
 
 function deleteChatMessage(projectIndex, chatIndex) {
-  projects[projectIndex].chatMessages.splice(chatIndex, 1);
-  save();
-  render();
+  const c = projects[projectIndex].chatMessages[chatIndex];
+  const label = Array.isArray(c?.persons) && c.persons.length
+    ? c.persons.map(p => p.name).join(', ')
+    : (c?.topic || 'this chat message');
+
+  confirmDelete(
+    'Delete Chat Message',
+    `Are you sure you want to delete the chat with <strong>${escapeHtml(label)}</strong>?`,
+    () => {
+      projects[projectIndex].chatMessages.splice(chatIndex, 1);
+      save();
+      render();
+    }
+  );
 }
 
 function ensureChatMessagesModal() {
@@ -4230,6 +5167,15 @@ function ensureChatMessagesModal() {
   </button>
 </div>
 <div id="chatPersonsListContainer" style="display:flex; flex-direction:column; gap:0;"></div>
+
+<label class="small" style="font-weight:700;">Date</label>
+        <input
+          id="chatMessagesDate"
+          type="date"
+          class="modal-search"
+          style="cursor:pointer;"
+          onclick="openDatePicker(this)"
+        />
 
         <label class="small" style="font-weight:700;">Question / Topic</label>
         <input
@@ -4388,7 +5334,7 @@ function saveEmailTemplateFromModal() {
   };
 
   if (emailTemplateModalEditIndex === null) {
-    project.emailTemplates.push(payload);
+    project.emailTemplates.unshift(payload);
     showCopyToast('Template added');
   } else {
     project.emailTemplates[emailTemplateModalEditIndex] = payload;
@@ -4401,9 +5347,17 @@ function saveEmailTemplateFromModal() {
 }
 
 function deleteEmailTemplate(projectIndex, templateIndex) {
-  projects[projectIndex].emailTemplates.splice(templateIndex, 1);
-  save();
-  render();
+  const t = projects[projectIndex].emailTemplates[templateIndex];
+
+  confirmDelete(
+    'Delete Email Template',
+    `Are you sure you want to delete <strong>${escapeHtml(t?.name || 'this template')}</strong>?`,
+    () => {
+      projects[projectIndex].emailTemplates.splice(templateIndex, 1);
+      save();
+      render();
+    }
+  );
 }
 
 function copyEmailTemplateSubject(projectIndex, templateIndex) {
@@ -4420,8 +5374,24 @@ function htmlToPlainText(html) {
   return (div.textContent || div.innerText || '').trim();
 }
 
-async function copyRichHtml(html) {
-  const plain = htmlToPlainText(html);
+/** HTML → plain text that keeps line breaks, bullets, and table cells */
+function htmlToTextWithLineBreaks(html) {
+  const div = document.createElement('div');
+  div.innerHTML = String(html || '');
+
+  div.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+  div.querySelectorAll('li').forEach(li => li.prepend('• '));
+  div.querySelectorAll('td, th').forEach(el => el.append('\t'));
+  div.querySelectorAll('p, div, h1, h2, h3, h4, h5, h6, li, tr').forEach(el => el.append('\n'));
+
+  return (div.textContent || '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+async function copyRichHtml(html, plainOverride = null) {
+  const plain = plainOverride ?? htmlToPlainText(html);
 
   // Wrap in full doc structure so Outlook / Windows CF_HTML parses it properly
   const wrappedHtml = [
@@ -5181,12 +6151,46 @@ function changeViewMode(value) {
 
     const wbsCheckbox = document.getElementById('wbsViewCheckbox');
     if (wbsCheckbox) wbsCheckbox.checked = false;
+
+    setEssentialsView(false);
   }
 
   if (value) {
     if (dayFilterSelect) dayFilterSelect.value = '';
     dayFilter = '';
     localStorage.setItem('dayFilter', '');
+
+    // ✅ No WBS Codes: auto Sort Alphabetically, enforce Expand All + WBS View
+    if (value === 'noWbs') {
+      sortMode = 'alpha';
+      localStorage.setItem('sortMode', 'alpha');
+      const sortModeSelect = document.getElementById('sortModeSelect');
+      if (sortModeSelect) sortModeSelect.value = 'alpha';
+
+      wbsView = true;
+      localStorage.setItem('wbsView', 'true');
+      const wbsCheckbox = document.getElementById('wbsViewCheckbox');
+      if (wbsCheckbox) wbsCheckbox.checked = true;
+
+      collapseMode = 'expand';
+      localStorage.setItem('collapseMode', 'expand');
+      const collapseModeSelect = document.getElementById('collapseModeSelect');
+      if (collapseModeSelect) collapseModeSelect.value = 'expand';
+
+      changeCollapseMode('expand');
+      return;
+    }
+
+    // ✅ No Gainwell SharePoint Link / No Quick Notes: auto Sort Alphabetically, enforce Collapse All
+    if (value === 'noGainwellSP' || value === 'noQuickNotes') {
+      sortMode = 'alpha';
+      localStorage.setItem('sortMode', 'alpha');
+      const sortModeSelect = document.getElementById('sortModeSelect');
+      if (sortModeSelect) sortModeSelect.value = 'alpha';
+
+      enforceCollapseAll();
+      return;
+    }
 
     enforceCollapseAll();
     return;
@@ -5266,6 +6270,23 @@ rows.innerHTML = list.map(p => {
       </div>`;
   }).join('');
 }
+
+function handleSearchProjectsKey(event) {
+  if (event.key !== 'Enter') return;
+
+  event.preventDefault();
+
+  const q = (document.getElementById('searchProjectsInput')?.value || '').trim().toLowerCase();
+
+  const matches = projects
+    .map((p, i) => ({ name: p.name, name2: p.name2 || '', index: i }))
+    .filter(p => !q || p.name.toLowerCase().includes(q) || p.name2.toLowerCase().includes(q));
+
+  if (matches.length === 1) {
+    openProjectFromSearch(matches[0].index);
+  }
+}
+
 function openProjectFromSearch(projectIndex) {
   // ✅ Set view to ALL
   viewMode = 'all';
@@ -5292,6 +6313,7 @@ function openProjectFromSearch(projectIndex) {
 
   const wbsCheckbox = document.getElementById('wbsViewCheckbox');
   if (wbsCheckbox) wbsCheckbox.checked = false;
+  setEssentialsView(false);
 
   // ✅ FORCE EXPAND ALL PROJECTS (this is what you were missing)
   projects.forEach(p => {
@@ -5338,11 +6360,12 @@ function ensureSearchProjectsModal() {
 
       <div class="modal-body">
         <input
-          id="searchProjectsInput"
-          class="modal-search"
-          placeholder="Search by project name..."
-          oninput="renderSearchProjectsList(this.value)"
-        />
+        id="searchProjectsInput"
+        class="modal-search"
+        placeholder="Search by project name..."
+        oninput="renderSearchProjectsList(this.value)"
+        onkeydown="handleSearchProjectsKey(event)"
+      />
 
         <div class="modal-list">
           <div id="searchProjectsRows" class="modal-rows"></div>
@@ -5389,8 +6412,14 @@ function changeSortMode(mode) {
 
 // Strip formatting on paste — except for rich editors (notes + email body)
 document.addEventListener('paste', function(e) {
-  const target = e.target;
-  if (target.isContentEditable && !target.classList.contains('rich-editor')) {
+  const node = e.target;
+  const el = (node && node.nodeType === 1) ? node : node?.parentElement;
+  if (!el) return;
+
+  // Anywhere inside a rich editor (including nested children) keeps formatting
+  if (el.closest('.rich-editor')) return;
+
+  if (el.isContentEditable) {
     e.preventDefault();
     const text = (e.clipboardData || window.clipboardData).getData('text/plain');
     document.execCommand('insertText', false, text);
@@ -5409,8 +6438,8 @@ function changeCollapseMode(mode) {
   const p = projects[i];
 
   if (dayFilter) {
-      if (p.archived && p.name !== 'General Project') return;
-      if (p.name !== 'General Project' && !(p.weeklyMeeting && p.weeklyMeetingDay === dayFilter)) return;
+      if (p.archived && !isAlwaysShownDayProject(p)) return;
+      if (!isAlwaysShownDayProject(p) && !(p.weeklyMeeting && p.weeklyMeetingDay === dayFilter)) return;
   } else {
     if (viewMode === 'active' && p.archived) return;
     if (viewMode === 'archived' && !p.archived) return;
@@ -5420,6 +6449,9 @@ function changeCollapseMode(mode) {
     if (viewMode === 'uncheckedMeetingRequired' && (p.archived || p.weeklyMeeting || p.noWeeklyMeetingRequired)) return;
     if (viewMode === 'noTitleOrDesc' && (p.archived || ((p.name2 || '').trim() && (p.description || '').trim()))) return;
     if (viewMode === 'noDhcsSnow' && (p.archived || (p.hyperlinks || []).some(l => l.type === 'DHCS SNOW Link'))) return;
+    if (viewMode === 'noWbs' && (p.archived || (p.wbs || []).length > 0)) return;
+    if (viewMode === 'noGainwellSP' && (p.archived || (p.hyperlinks || []).some(l => l.type === 'Gainwell SharePoint'))) return;
+    if (viewMode === 'noQuickNotes' && (p.archived || (p.quickNotes || []).length > 0)) return;
     if (viewMode === 'hotProjects' && (p.archived || !p.hotProject)) return;
     if (viewMode.startsWith('reviewGroup') && (p.archived || (p.dailyReviewGroup || '').trim() !== viewMode.replace('reviewGroup', ''))) return;
   }
@@ -5450,10 +6482,37 @@ function notesCmd(projectIndex, cmd, value = null) {
   document.execCommand(cmd, false, value);
 }
 
-/** Save on blur — sanitize then persist */
+/** Save on blur (immediate, so a re-render can't revert or orphan the edit) */
 function saveProjectNotes(projectIndex, el) {
-  projects[projectIndex].notes = sanitizeHtml(el.innerHTML);
+  if (!projects[projectIndex] || !el) return;
+  projects[projectIndex].notes = el.innerHTML;
   save();
+}
+
+/** Copy the project notes (rich HTML, with plain-text fallback) */
+function copyProjectNotes(projectIndex) {
+  const el = document.getElementById(`projectNotes-${projectIndex}`);
+  const html = el ? el.innerHTML : (projects[projectIndex]?.notes || '');
+
+  if (!htmlToPlainText(html)) {
+    showCopyToast('No project notes to copy');
+    return;
+  }
+
+  copyRichHtml(html)
+    .then(rich => showCopyToast(rich ? 'Project notes copied (rich)' : 'Project notes copied (plain)'))
+    .catch(() => showCopyToast('Copy failed'));
+}
+
+/** Clears the stored height so the notes box returns to its natural size */
+function resetNotesHeight(projectIndex) {
+  const el = document.getElementById(`projectNotes-${projectIndex}`);
+  if (el) el.style.height = '';
+
+  projects[projectIndex].notesHeight = 0;
+  save();
+  render();
+  showCopyToast('Notes height reset');
 }
 
 // Refactor later
@@ -5544,8 +6603,6 @@ function changeDayFilter(value) {
     if (collapseModeSelect) collapseModeSelect.value = 'expand';
 
     changeCollapseMode('expand');
-
-    render();
     return;
   }
 
@@ -5590,26 +6647,126 @@ function updateProjectNameToast() {
   toast.classList.remove('show');
 }
 
+function ensureFloatingSearchButton() {
+  let btn = document.getElementById('floatingSearchBtn');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'floatingSearchBtn';
+    btn.className = 'floating-search-btn';
+    btn.title = 'Search Projects';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>';
+    btn.onclick = openSearchProjectsModal;
+    document.body.appendChild(btn);
+  }
+  return btn;
+}
+
+/* Shared vertical anchor: sits under the project name toast when it's visible */
+function getFloatingButtonTop() {
+  const toast = document.getElementById('projectNameToast');
+  const toastVisible = toast && toast.classList.contains('show');
+  return toastVisible
+    ? toast.getBoundingClientRect().bottom + 10
+    : 18;
+}
+
+/* Shared horizontal anchor: centers the button group under the project name toast */
+function getFloatingGroupRight() {
+  const toast = document.getElementById('projectNameToast');
+  const toastVisible = toast && toast.classList.contains('show');
+  if (!toastVisible) return 38;
+
+  // Top button shows on the same scroll threshold it uses to toggle itself
+  const topVisible = window.scrollY > 150;
+  const groupWidth = topVisible ? 90 : 40;   // 40 + 10 gap + 40
+
+  const toastWidth = toast.getBoundingClientRect().width;
+  return Math.max(38, 38 + (toastWidth - groupWidth) / 2 - 1);
+}
+
+function updateFloatingSearchButton() {
+  const btn = ensureFloatingSearchButton();
+
+  // Is the real "Search Projects" button scrolled off the top?
+  const original = document.querySelector('.controls-row button[onclick="openSearchProjectsModal()"]');
+  const offScreen = original ? original.getBoundingClientRect().bottom < 0 : false;
+
+  btn.classList.toggle('show', offScreen);
+  if (!offScreen) return;
+
+  btn.style.right = getFloatingGroupRight() + 'px';
+  btn.style.top = getFloatingButtonTop() + 'px';
+}
+
+function updateFloatingScrollTopButton() {
+  const btn = ensureFloatingScrollTopButton();
+
+  const scrolled = window.scrollY > 150;
+  btn.classList.toggle('show', scrolled);
+  if (!scrolled) return;
+
+  const searchBtn = document.getElementById('floatingSearchBtn');
+  const searchVisible = searchBtn && searchBtn.classList.contains('show');
+
+  // Sit inline to the LEFT of the search button (40px wide + 10px gap)
+  btn.style.width = '';                      // let CSS control size again
+  btn.style.right = searchVisible
+    ? (getFloatingGroupRight() + 50) + 'px'
+    : getFloatingGroupRight() + 'px';
+  btn.style.top = getFloatingButtonTop() + 'px';
+}
+
+
+function ensureFloatingScrollTopButton() {
+  let btn = document.getElementById('floatingScrollTopBtn');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'floatingScrollTopBtn';
+    btn.className = 'floating-scroll-top-btn';
+    btn.title = 'Scroll to top';
+    document.body.appendChild(btn);
+  }
+  btn.textContent = '▲';
+  btn.onclick = scrollPageToTop;
+  return btn;
+}
+
+function scrollPageToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+
+function handleScrollUI() {
+  updateProjectNameToast();
+  updateFloatingSearchButton();
+  updateFloatingScrollTopButton();
+}
+
 function setupProjectNameToast() {
 
 
-  hoveredProjectDiv = null;
+  // Re-bind hover to the same project card after a re-render
+  const prevIndex = hoveredProjectDiv?.dataset?.projectIndex ?? null;
+  hoveredProjectDiv = prevIndex !== null
+    ? document.querySelector(`.project[data-project-index="${prevIndex}"]`)
+    : null;
 
-  window.removeEventListener('scroll', updateProjectNameToast);
-  window.addEventListener('scroll', updateProjectNameToast);
+  window.removeEventListener('scroll', handleScrollUI);
+  window.addEventListener('scroll', handleScrollUI);
 
+  window.removeEventListener('resize', handleScrollUI);
+  window.addEventListener('resize', handleScrollUI);
+
+  // Toast persists on mouseleave — it only changes when entering another project card
   document.querySelectorAll('.project').forEach(div => {
     div.addEventListener('mouseenter', () => {
       hoveredProjectDiv = div;
-      updateProjectNameToast();
+      handleScrollUI();
     });
-
-  div.addEventListener('mouseleave', () => {
-    // Toast persists — only changes when entering another project card
-  });
   });
 
-  updateProjectNameToast();
+  handleScrollUI();
 }
 
 
@@ -5647,13 +6804,39 @@ function checkStorage() {
   const remainingBytes = Math.max(assumedQuotaBytes - usedBytes, 0);
   const percentUsed = Math.min((usedBytes / assumedQuotaBytes) * 100, 100);
 
+  // Per-project size (same UTF-16 estimate: ~2 bytes per char)
+  const projectSizes = projects.map(p => ({
+    name: (p.name || 'Untitled').trim(),
+    name2: (p.name2 || '').trim(),
+    archived: !!p.archived,
+    bytes: JSON.stringify(p).length * 2
+  }));
+
+  const projectsTotalBytes = projectSizes.reduce((sum, p) => sum + p.bytes, 0);
+
+  const top5 = projectSizes
+    .slice()
+    .sort((a, b) => b.bytes - a.bytes)
+    .slice(0, 5);
+
+  const topLines = top5.length
+    ? top5.map((p, idx) => {
+        const pct = projectsTotalBytes ? ((p.bytes / projectsTotalBytes) * 100).toFixed(1) : '0.0';
+        const label = p.name2 ? `${p.name} (${p.name2})` : p.name;
+        return `${idx + 1}. ${label}${p.archived ? ' [Archived]' : ''} — ${formatBytes(p.bytes)} (${pct}% of project data)`;
+      }).join('\n')
+    : 'No projects found';
+
   const msg =
 `Local Storage Usage (estimated)
 
-Used:      ${formatBytes(usedBytes)}
-Limit:     ${formatBytes(assumedQuotaBytes)} (assumed)
-Percent:   ${percentUsed.toFixed(1)}%
+Used: ${formatBytes(usedBytes)}
+Limit: ${formatBytes(assumedQuotaBytes)} (assumed)
+Percent: ${percentUsed.toFixed(1)}%
 Remaining: ${formatBytes(remainingBytes)}
+
+Top ${top5.length} Projects by Size:
+${topLines}
 
 Note: Browsers don’t expose the exact localStorage quota reliably, so the “Limit” is an estimate.`;
 
@@ -5663,44 +6846,76 @@ Note: Browsers don’t expose the exact localStorage quota reliably, so the “L
 function toggleWBSView(checked) {
   wbsView = !!checked;
   localStorage.setItem('wbsView', String(wbsView));
+  if (wbsView) setEssentialsView(false);
   render();
 }
 
+/* ================================
+   ESSENTIALS VIEW
+================================ */
+
+const ESSENTIALS_SECTIONS = [
+  'BusOps Disciplines',
+  'Dates',
+  'Hyperlinks',
+  'Meeting Minutes',
+  'Tasks',
+  'Email Templates',
+  'Quick Notes',
+  'Project Notes'
+];
+
+function setEssentialsView(on) {
+  essentialsView = !!on;
+  localStorage.setItem('essentialsView', String(essentialsView));
+  const cb = document.getElementById('essentialsViewCheckbox');
+  if (cb) cb.checked = essentialsView;
+}
+
+function toggleEssentialsView(checked) {
+  setEssentialsView(checked);
+
+  // Essentials View and WBS View can't both be on
+  if (essentialsView) {
+    wbsView = false;
+    localStorage.setItem('wbsView', 'false');
+    const wbsCheckbox = document.getElementById('wbsViewCheckbox');
+    if (wbsCheckbox) wbsCheckbox.checked = false;
+  }
+
+  render();
+}
+
+/* Applies WBS View or Essentials View (WBS View takes priority) */
 function applyWBSView() {
+  const allowed = wbsView
+    ? ['WBS Codes']
+    : (essentialsView ? ESSENTIALS_SECTIONS : null);
+
   document.querySelectorAll('.project .collapsible-content').forEach(content => {
 
-    if (!wbsView) {
+    if (!allowed) {
       content.querySelectorAll(':scope > *').forEach(el => {
         el.style.display = '';
       });
       return;
     }
 
-    let inWbsSection = false;
+    let inAllowedSection = false;
 
     content.querySelectorAll(':scope > *').forEach(el => {
 
       // Detect section headers
       if (el.classList && el.classList.contains('section-header')) {
-
         const label = el.textContent.trim();
-
-        if (label === 'WBS Codes') {
-          inWbsSection = true;
-          el.style.display = '';
-        } else {
-          inWbsSection = false;
-          el.style.display = 'none';
-        }
-
+        inAllowedSection = allowed.includes(label);
+        el.style.display = inAllowedSection ? '' : 'none';
         return;
       }
 
-      // Show only elements belonging to WBS section
-      el.style.display = inWbsSection ? '' : 'none';
-
+      // Show only elements belonging to an allowed section
+      el.style.display = inAllowedSection ? '' : 'none';
     });
-
   });
 }
 
@@ -5970,162 +7185,6 @@ function ensureMeetingAttendeesPickerModal() {
     if (overlay.style.display === 'flex' && e.key === 'Escape') {
       e.stopPropagation();
       closeMeetingAttendeesPickerModal();
-    }
-  });
-
-  document.body.appendChild(overlay);
-}
-
-/* ================================
-   CHAT PERSON PICKER
-================================ */
-
-function renderChatPersonDisplay() {
-  const container = document.getElementById('chatPersonContainer');
-  if (!container) return;
-
-  if (!chatMessagesPerson) {
-    container.innerHTML = '<span class="small" style="color:var(--text-muted); padding:4px 0;">No person selected</span>';
-    return;
-  }
-
-  container.innerHTML = `
-    <div class="emailtpl-to-item" style="cursor:default;">
-      <span class="to-name">${escapeHtml(chatMessagesPerson.name)}</span>
-      <span class="to-email">(${escapeHtml(chatMessagesPerson.email)})</span>
-      <button
-        onclick="event.stopPropagation(); chatMessagesPerson = null; renderChatPersonDisplay();"
-        style="font-size:11px; padding:2px 6px;"
-      >🗑️</button>
-    </div>
-  `;
-}
-
-function openChatPersonPickerModal() {
-  ensureChatPersonPickerModal();
-
-  const overlay = document.getElementById('chatPersonPickerOverlay');
-  overlay.style.display = 'flex';
-
-  const all = getProjectMembersForPicker(chatMessagesModalProjectIndex);
-
-  overlay._allMembers = all;
-
-  renderChatPersonPickerList(all);
-
-  const search = document.getElementById('chatPersonPickerSearch');
-  if (search) { search.value = ''; search.focus(); }
-}
-
-function closeChatPersonPickerModal() {
-  const overlay = document.getElementById('chatPersonPickerOverlay');
-  if (overlay) overlay.style.display = 'none';
-}
-
-function filterChatPersonPickerList(query) {
-  const overlay = document.getElementById('chatPersonPickerOverlay');
-  if (!overlay || !overlay._allMembers) return;
-
-  const q = (query || '').trim().toLowerCase();
-  const filtered = !q
-    ? overlay._allMembers
-    : overlay._allMembers.filter(m =>
-        m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q)
-      );
-
-  renderChatPersonPickerList(filtered);
-}
-
-function renderChatPersonPickerList(list) {
-  const rows = document.getElementById('chatPersonPickerRows');
-  if (!rows) return;
-
-  if (!list || list.length === 0) {
-    rows.innerHTML = `
-      <div class="modal-row" style="grid-template-columns: 1.2fr 1.6fr auto;">
-        <div class="muted">No matches</div>
-        <div></div>
-        <div></div>
-      </div>`;
-    return;
-  }
-
-  rows.innerHTML = list.map(m => `
-    <div class="modal-row" style="grid-template-columns: 1.2fr 1.6fr auto; cursor:pointer;"
-         onclick="selectChatPerson('${escapeHtml(m.name)}', '${escapeHtml(m.email)}')">
-      <div>${escapeHtml(m.name)}</div>
-      <div class="muted">${escapeHtml(m.email)}</div>
-      <div>
-        <button class="btn-shorter" onclick="event.stopPropagation(); selectChatPerson('${escapeHtml(m.name)}', '${escapeHtml(m.email)}')"
-                style="font-size:12px; padding:4px 10px;">Select</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function selectChatPerson(name, email) {
-  chatMessagesPerson = { name, email };
-  renderChatPersonDisplay();
-  showCopyToast(`Selected: ${name}`);
-  closeChatPersonPickerModal();
-}
-
-function ensureChatPersonPickerModal() {
-  let overlay = document.getElementById('chatPersonPickerOverlay');
-  if (overlay) return;
-
-  overlay = document.createElement('div');
-  overlay.id = 'chatPersonPickerOverlay';
-  overlay.className = 'modal-overlay';
-  overlay.style.display = 'none';
-  overlay.style.zIndex = '99999';
-
-  overlay.innerHTML = `
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="chatPersonPickerTitle">
-      <div class="modal-header">
-        <div>
-          <div id="chatPersonPickerTitle" class="modal-title">Select Person</div>
-          <div class="modal-subtitle">Pick a project member</div>
-        </div>
-
-        <div style="display:flex; gap:10px;">
-          <button class="btn-secondary" onclick="closeChatPersonPickerModal()">Close</button>
-        </div>
-      </div>
-
-      <div class="modal-body">
-        <input
-          id="chatPersonPickerSearch"
-          class="modal-search"
-          placeholder="Search by name or email..."
-          oninput="filterChatPersonPickerList(this.value)"
-        />
-
-        <div class="modal-list">
-          <div class="modal-list-header" style="grid-template-columns: 1.2fr 1.6fr auto;">
-            <div>Name</div>
-            <div>Email</div>
-            <div></div>
-          </div>
-
-          <div id="chatPersonPickerRows" class="modal-rows"></div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <div style="height:20px; display:flex;"></div>
-      </div>
-    </div>
-  `;
-
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) closeChatPersonPickerModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (overlay.style.display === 'flex' && e.key === 'Escape') {
-      e.stopPropagation();
-      closeChatPersonPickerModal();
     }
   });
 
@@ -6406,6 +7465,9 @@ document.addEventListener('drop', () => {
 
 const wbsViewCheckbox = document.getElementById('wbsViewCheckbox');
 if (wbsViewCheckbox) wbsViewCheckbox.checked = wbsView;
+
+const essentialsViewCheckbox = document.getElementById('essentialsViewCheckbox');
+if (essentialsViewCheckbox) essentialsViewCheckbox.checked = essentialsView;
 
 
 render();
